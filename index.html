@@ -8,187 +8,239 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Prompt', sans-serif; }
-        body { background-color: #080c14; color: #ffffff; overflow-x: hidden; min-height: 100vh; position: relative; }
+        body { background-color: #060913; color: #ffffff; overflow-x: hidden; min-height: 100vh; padding: 0 4%; }
 
-        /* Background Mesh Glow */
-        body::before { content: ''; position: absolute; top: 0; right: 0; width: 600px; height: 600px; background: radial-gradient(circle, rgba(16,185,129,0.15) 0%, rgba(8,12,20,0) 70%); pointer-events: none; z-index: 0; }
-
-        /* Header */
-        header { display: flex; justify-content: space-between; align-items: center; padding: 20px 6%; background: rgba(8, 12, 20, 0.7); backdrop-filter: blur(15px); position: fixed; width: 100%; top: 0; z-index: 100; border-bottom: 1px solid rgba(255,255,255,0.05); }
-        .logo { font-size: 22px; font-weight: 700; color: #fff; text-decoration: none; display: flex; align-items: center; gap: 8px; text-shadow: 0 0 12px rgba(16, 185, 129, 0.6); }
-        .logo i { color: #10b981; }
-        .logo span { color: #10b981; }
+        /* Header Navigation */
+        header { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; background: transparent; position: fixed; width: 92%; top: 0; z-index: 100; backdrop-filter: blur(10px); }
+        .logo { font-size: 20px; font-weight: 700; color: #fff; text-decoration: none; display: flex; align-items: center; gap: 8px; }
+        .logo-icon { width: 28px; height: 28px; background: linear-gradient(135deg, #00f2fe, #4facfe); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 900; color: #060913; }
         
-        nav { display: flex; align-items: center; gap: 25px; }
-        nav a { color: #cbd5e1; text-decoration: none; font-size: 13px; transition: 0.3s; font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; }
-        nav a:hover { color: #10b981; text-shadow: 0 0 8px rgba(16,185,129,0.6); }
+        nav { display: flex; align-items: center; gap: 20px; }
+        nav a { color: #8a99ad; text-decoration: none; font-size: 11px; font-weight: 600; letter-spacing: 0.5px; transition: 0.3s; }
+        nav a.active, nav a:hover { color: #00f2fe; border-bottom: 2px solid #00f2fe; padding-bottom: 2px; }
 
-        .controls { display: flex; align-items: center; gap: 15px; }
-        .lang-switcher { display: flex; gap: 4px; background: rgba(255,255,255,0.05); padding: 3px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.1); }
-        .lang-btn { background: none; border: none; color: #94a3b8; padding: 4px 10px; border-radius: 14px; cursor: pointer; font-size: 11px; font-weight: 600; transition: 0.3s; }
-        .lang-btn.active { background: #10b981; color: #fff; box-shadow: 0 0 10px rgba(16, 185, 129, 0.5); }
+        .header-right { display: flex; align-items: center; gap: 15px; }
+        .lang-switcher { display: flex; gap: 2px; background: rgba(255,255,255,0.05); padding: 2px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); }
+        .lang-btn { background: none; border: none; color: #718096; padding: 3px 8px; border-radius: 10px; cursor: pointer; font-size: 10px; font-weight: 700; }
+        .lang-btn.active { background: #10b981; color: #fff; }
 
-        .btn-header { background: #10b981; color: #fff; padding: 8px 22px; border-radius: 20px; text-decoration: none; font-weight: 600; font-size: 13px; box-shadow: 0 0 18px rgba(16, 185, 129, 0.5); transition: 0.3s; border: none; cursor: pointer; text-transform: uppercase; }
-        .btn-header:hover { transform: translateY(-2px); box-shadow: 0 0 28px rgba(16, 185, 129, 0.8); }
+        .btn-build { background: linear-gradient(90deg, #10b981, #00f2fe); color: #060913; padding: 6px 18px; border-radius: 20px; font-weight: 700; font-size: 11px; text-decoration: none; box-shadow: 0 0 15px rgba(0, 242, 254, 0.4); }
 
         /* Main Container Layout */
-        .container { max-width: 1300px; margin: 0 auto; padding: 130px 4% 60px; position: relative; z-index: 1; }
-        
-        .hero-top { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; margin-bottom: 40px; }
-        
-        .hero-title { font-size: 42px; font-weight: 700; line-height: 1.25; margin-bottom: 15px; }
-        .hero-title span { color: #10b981; text-shadow: 0 0 20px rgba(16, 185, 129, 0.6); }
-        .hero-desc { color: #94a3b8; font-size: 15px; line-height: 1.6; max-width: 580px; }
+        .main-wrapper { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 30px; margin-top: 90px; }
 
-        /* Top Right Glowing Network Graphic */
-        .network-graphic { width: 100%; height: 260px; background: url('https://images.unsplash.com/photo-1639762681485-074b7f938ba0?q=80&w=1000&auto=format&fit=crop') center/cover; border-radius: 20px; border: 1px solid rgba(16, 185, 129, 0.3); box-shadow: inset 0 0 50px #080c14, 0 0 30px rgba(16, 185, 129, 0.2); position: relative; overflow: hidden; }
-        .network-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(8,12,20,0.6) 0%, rgba(16,185,129,0.15) 100%); }
+        /* Top Left - Hero Text */
+        .hero-text { margin-bottom: 25px; }
+        .hero-title { font-size: 36px; font-weight: 700; line-height: 1.2; margin-bottom: 12px; }
+        .hero-title span { color: #00f2fe; text-shadow: 0 0 20px rgba(0,242,254,0.6); display: inline-block; }
+        .hero-desc { color: #94a3b8; font-size: 14px; line-height: 1.5; }
 
-        /* Bottom Grid: 3 Cards (Left) + LIVE DEMO (Right) */
-        .hero-bottom { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 30px; align-items: start; }
+        /* Top Right - 3D Cyber Wave Graphic */
+        .cyber-wave-container { width: 100%; height: 210px; background: radial-gradient(circle at center, rgba(0, 242, 254, 0.1) 0%, transparent 70%); border-radius: 16px; border: 1px solid rgba(0, 242, 254, 0.2); position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+        .svg-wave { width: 100%; height: 100%; }
 
-        .our-intelligence { width: 100%; }
-        .cards-label { font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; color: #10b981; font-weight: 700; margin-bottom: 15px; }
+        /* Bottom Section Grid */
+        .bottom-wrapper { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 30px; margin-top: 10px; margin-bottom: 40px; }
+
+        /* Bottom Left - Our Intelligence & 3 Cards Horizontal */
+        .section-label { font-size: 10px; font-weight: 700; color: #10b981; letter-spacing: 1px; margin-bottom: 10px; text-transform: uppercase; }
         
-        /* 3 Cards Horizontal Grid */
-        .cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
-        .card { background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(16, 185, 129, 0.25); backdrop-filter: blur(12px); padding: 18px 14px; border-radius: 14px; transition: 0.3s; box-shadow: 0 8px 20px rgba(0,0,0,0.4); text-align: center; }
-        .card:hover { border-color: #10b981; transform: translateY(-5px); box-shadow: 0 10px 25px rgba(16, 185, 129, 0.25); }
-        .card-icon { font-size: 24px; color: #10b981; margin-bottom: 10px; text-shadow: 0 0 12px rgba(16, 185, 129, 0.6); }
-        .card-title { font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #fff; }
-        .card-desc { font-size: 10.5px; color: #94a3b8; line-height: 1.4; }
+        .cards-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 15px; }
+        .glass-card { background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(0, 242, 254, 0.3); backdrop-filter: blur(12px); border-radius: 12px; padding: 12px; box-shadow: 0 0 15px rgba(0,242,254,0.1); }
+        .card-icon { font-size: 22px; color: #00f2fe; margin-bottom: 10px; filter: drop-shadow(0 0 8px rgba(0,242,254,0.8)); }
+        .card-title { font-size: 11px; font-weight: 700; color: #fff; margin-bottom: 6px; line-height: 1.2; }
+        .card-desc { font-size: 9px; color: #64748b; line-height: 1.3; }
 
-        /* LIVE DEMO Card Right */
-        .demo-section { width: 100%; }
-        .demo-label { font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; color: #10b981; font-weight: 700; margin-bottom: 15px; }
-        
-        .demo-card { background: rgba(15, 23, 42, 0.75); border: 1px solid rgba(16, 185, 129, 0.35); border-radius: 16px; padding: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.6), 0 0 20px rgba(16, 185, 129, 0.15); backdrop-filter: blur(15px); }
-        .dashboard-preview { width: 100%; height: 130px; background: #0f172a url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=600&auto=format&fit=crop') center/cover; border-radius: 10px; border: 1px solid rgba(255,255,255,0.1); margin-bottom: 15px; opacity: 0.85; }
-        
-        .demo-footer { background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 12px; padding: 12px; text-align: center; }
-        .demo-footer-title { font-size: 11px; font-weight: 700; color: #fff; letter-spacing: 1px; margin-bottom: 8px; text-transform: uppercase; }
-        .btn-talk { background: #10b981; color: #fff; border: none; padding: 8px 18px; border-radius: 20px; font-weight: 600; font-size: 12px; cursor: pointer; width: 100%; transition: 0.3s; box-shadow: 0 0 15px rgba(16, 185, 129, 0.4); text-transform: uppercase; }
-        .btn-talk:hover { background: #059669; box-shadow: 0 0 22px rgba(16, 185, 129, 0.7); }
+        /* Permission Bar (Under 3 Cards) */
+        .permission-bar { display: flex; align-items: center; gap: 10px; background: rgba(15, 23, 42, 0.4); border: 1px solid rgba(255,255,255,0.05); padding: 8px 12px; border-radius: 20px; width: max-content; }
+        .perm-icons { display: flex; align-items: center; gap: 6px; color: #00f2fe; font-size: 11px; }
+        .perm-text { font-size: 10px; color: #94a3b8; }
 
-        @media (max-width: 968px) {
-            .hero-top, .hero-bottom { grid-template-columns: 1fr; }
-            .cards-grid { grid-template-columns: 1fr; }
+        /* Bottom Right - Live Demo Mockup */
+        .demo-box { background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(0, 242, 254, 0.3); border-radius: 14px; padding: 12px; box-shadow: 0 0 25px rgba(0,242,254,0.15); }
+        
+        /* AppSheet UI Simulation */
+        .appsheet-ui { background: #0b1329; border-radius: 8px; padding: 10px; margin-bottom: 10px; border: 1px solid rgba(255,255,255,0.05); }
+        .appsheet-header { display: flex; justify-content: space-between; align-items: center; font-size: 10px; color: #64748b; margin-bottom: 10px; padding-bottom: 5px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .appsheet-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+        .chart-box { background: rgba(255,255,255,0.02); border-radius: 6px; padding: 8px; height: 65px; display: flex; flex-direction: column; justify-content: flex-end; gap: 3px; }
+        .bar { width: 100%; background: linear-gradient(to top, #00f2fe, #7000ff); border-radius: 2px; }
+
+        /* Accelerate Card Bottom */
+        .accelerate-card { background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.4); border-radius: 10px; padding: 10px; text-align: center; }
+        .acc-title { font-size: 11px; font-weight: 700; color: #fff; margin-bottom: 6px; letter-spacing: 0.5px; }
+        .btn-talk { background: #10b981; color: #060913; border: none; padding: 6px 16px; border-radius: 14px; font-weight: 700; font-size: 10px; cursor: pointer; box-shadow: 0 0 10px rgba(16,185,129,0.5); width: 100%; }
+
+        @media (max-width: 900px) {
+            .main-wrapper, .bottom-wrapper { grid-template-columns: 1fr; }
+            .cards-row { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
 
+    <!-- Header -->
     <header>
-        <a href="#" class="logo"><i class="fa-solid fa-bolt"></i>NFlow<span>digital</span></a>
+        <a href="#" class="logo">
+            <div class="logo-icon">NF</div>
+            NFlowdigital
+        </a>
         <nav>
-            <a href="#" id="nav-home">HOME</a>
+            <a href="#" class="active" id="nav-home">HOME</a>
             <a href="#" id="nav-solutions">SOLUTIONS</a>
             <a href="#" id="nav-apps">APPLICATIONS</a>
             <a href="#" id="nav-stories">SUCCESS STORIES</a>
             <a href="#" id="nav-contact">CONTACT</a>
         </nav>
-        <div class="controls">
+        <div class="header-right">
             <div class="lang-switcher">
                 <button class="lang-btn active" onclick="setLanguage('th', event)">TH</button>
                 <button class="lang-btn" onclick="setLanguage('en', event)">EN</button>
                 <button class="lang-btn" onclick="setLanguage('ja', event)">JA</button>
             </div>
-            <button class="btn-header" id="btn-let-build">LET'S BUILD</button>
+            <a href="#" class="btn-build" id="btn-build">LET'S BUILD</a>
         </div>
     </header>
 
-    <div class="container">
-        <!-- Top Section: Title Left / 3D Network Right -->
-        <div class="hero-top">
-            <div>
-                <h1 class="hero-title" id="hero-title">
-                    ปลดล็อกศักยภาพธุรกิจคุณด้วย
-                    <span>NFlowdigital</span>
-                </h1>
-                <p class="hero-desc" id="hero-desc">
-                    เปลี่ยนงานหลังบ้านให้เป็นระบบอัจฉริยะ พร้อมสร้างแบรนด์ที่โดดเด่น
-                </p>
-            </div>
-            <div class="network-graphic">
-                <div class="network-overlay"></div>
-            </div>
+    <!-- Top Section -->
+    <div class="main-wrapper">
+        <div class="hero-text">
+            <h1 class="hero-title" id="hero-title">
+                ปลดล็อกศักยภาพธุรกิจคุณด้วย<br>
+                <span>NFlowdigital</span>
+            </h1>
+            <p class="hero-desc" id="hero-desc">
+                เปลี่ยนงานหลังบ้านให้เป็นระบบอัจฉริยะ<br>
+                พร้อมสร้างแบรนด์ที่โดดเด่น
+            </p>
         </div>
 
-        <!-- Bottom Section: 3 Cards Left / Live Demo Right -->
-        <div class="hero-bottom">
-            <div class="our-intelligence">
-                <div class="cards-label" id="cards-label">OUR INTELLIGENCE</div>
-                <div class="cards-grid">
-                    <div class="card">
-                        <div class="card-icon"><i class="fa-solid fa-chart-line"></i></div>
-                        <div class="card-title" id="card1-title">AppSheet Automation</div>
-                        <div class="card-desc" id="card1-desc">เปลี่ยนงานเอกสารมือให้เป็นระบบอัตโนมัติรวดเร็ว</div>
-                    </div>
-                    <div class="card">
-                        <div class="card-icon"><i class="fa-solid fa-paint-brush"></i></div>
-                        <div class="card-title" id="card2-title">Digital Branding & Web</div>
-                        <div class="card-desc" id="card2-desc">ออกแบบเว็บไซต์และภาพลักษณ์องค์กรให้ทันสมัย</div>
-                    </div>
-                    <div class="card">
-                        <div class="card-icon"><i class="fa-solid fa-compass"></i></div>
-                        <div class="card-title" id="card3-title">Workflow Consulting</div>
-                        <div class="card-desc" id="card3-desc">ให้คำปรึกษาการวางระบบงานหลังบ้านอย่างเป็นรูปธรรม</div>
-                    </div>
+        <!-- 3D Network Cyber Wave SVG -->
+        <div class="cyber-wave-container">
+            <svg class="svg-wave" viewBox="0 0 500 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10 100 Q 100 20, 200 100 T 400 100 T 490 80" stroke="#00f2fe" stroke-width="2" opacity="0.6"/>
+                <path d="M10 120 Q 120 180, 250 90 T 480 120" stroke="#7000ff" stroke-width="2" opacity="0.5"/>
+                <circle cx="200" cy="100" r="5" fill="#00f2fe"/>
+                <circle cx="250" cy="90" r="6" fill="#10b981"/>
+                <circle cx="350" cy="70" r="4" fill="#7000ff"/>
+                <line x1="200" y1="100" x2="250" y2="90" stroke="#00f2fe" stroke-width="1.5" stroke-dasharray="4"/>
+                <rect x="220" y="40" width="50" height="30" rx="6" fill="rgba(15,23,42,0.8)" stroke="#00f2fe" stroke-width="1"/>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Bottom Section -->
+    <div class="bottom-wrapper">
+        <!-- Left: OUR INTELLIGENCE Grid -->
+        <div>
+            <div class="section-label" id="lbl-intel">OUR INTELLIGENCE</div>
+            <div class="cards-row">
+                <div class="glass-card">
+                    <div class="card-icon"><i class="fa-solid fa-chart-pie"></i></div>
+                    <div class="card-title" id="c1-t">AppSheet<br>Automation</div>
+                    <div class="card-desc" id="c1-d">เปลี่ยนงานเอกสารมือให้เป็นระบบอัตโนมัติรวดเร็ว</div>
+                </div>
+                <div class="glass-card">
+                    <div class="card-icon"><i class="fa-solid fa-paintbrush"></i></div>
+                    <div class="card-title" id="c2-t">Digital Branding<br>& Web</div>
+                    <div class="card-desc" id="c2-d">ออกแบบเว็บไซต์และภาพลักษณ์องค์กรให้ทันสมัย</div>
+                </div>
+                <div class="glass-card">
+                    <div class="card-icon"><i class="fa-solid fa-compass"></i></div>
+                    <div class="card-title" id="c3-t">Workflow<br>Consulting</div>
+                    <div class="card-desc" id="c3-d">ให้คำปรึกษาการวางระบบงานหลังบ้านอย่างเป็นรูปธรรม</div>
                 </div>
             </div>
 
-            <div class="demo-section">
-                <div class="demo-label" id="demo-label">LIVE DEMO</div>
-                <div class="demo-card">
-                    <div class="dashboard-preview"></div>
-                    <div class="demo-footer">
-                        <div class="demo-footer-title" id="demo-footer-title">READY TO ACCELERATE?</div>
-                        <button class="btn-talk" id="btn-talk">TALK TO AN EXPERT</button>
+            <!-- Permissions Row -->
+            <div class="permission-bar">
+                <div class="perm-icons">
+                    <i class="fa-regular fa-user"></i> &gt; 
+                    <i class="fa-regular fa-user"></i> &gt; 
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <div class="perm-text" id="perm-text">
+                    Granular permissions illustrate granular permissions and security
+                </div>
+            </div>
+        </div>
+
+        <!-- Right: LIVE DEMO Dashboard -->
+        <div>
+            <div class="section-label" id="lbl-demo">LIVE DEMO</div>
+            <div class="demo-box">
+                <div class="appsheet-ui">
+                    <div class="appsheet-header">
+                        <span><i class="fa-solid fa-mobile-screen"></i> AppSheet Dashboard</span>
+                        <i class="fa-solid fa-ellipsis-vertical"></i>
                     </div>
+                    <div class="appsheet-grid">
+                        <div class="chart-box">
+                            <div class="bar" style="height: 60%;"></div>
+                            <div class="bar" style="height: 90%;"></div>
+                        </div>
+                        <div class="chart-box">
+                            <div class="bar" style="height: 40%;"></div>
+                            <div class="bar" style="height: 75%;"></div>
+                        </div>
+                        <div class="chart-box">
+                            <div class="bar" style="height: 80%;"></div>
+                            <div class="bar" style="height: 50%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accelerate-card">
+                    <div class="acc-title" id="acc-title">READY TO ACCELERATE?</div>
+                    <button class="btn-talk" id="btn-talk">TALK TO AN EXPERT</button>
                 </div>
             </div>
         </div>
     </div>
 
+    <!-- Multi-language Script -->
     <script>
         const translations = {
             th: {
-                "nav-home": "หน้าแรก", "nav-solutions": "โซลูชัน", "nav-apps": "แอปพลิเคชัน", "nav-stories": "ผลงานของเรา", "nav-contact": "ติดต่อเรา",
-                "btn-let-build": "เริ่มสร้างระบบ",
-                "hero-title": 'ปลดล็อกศักยภาพธุรกิจคุณด้วย <span>NFlowdigital</span>',
-                "hero-desc": "เปลี่ยนงานหลังบ้านให้เป็นระบบอัจฉริยะ พร้อมสร้างแบรนด์ที่โดดเด่น",
-                "cards-label": "OUR INTELLIGENCE",
-                "card1-title": "AppSheet Automation", "card1-desc": "เปลี่ยนงานเอกสารมือให้เป็นระบบอัตโนมัติรวดเร็ว",
-                "card2-title": "Digital Branding & Web", "card2-desc": "ออกแบบเว็บไซต์และภาพลักษณ์องค์กรให้ทันสมัย",
-                "card3-title": "Workflow Consulting", "card3-desc": "ให้คำปรึกษาการวางระบบงานหลังบ้านอย่างเป็นรูปธรรม",
-                "demo-label": "LIVE DEMO",
-                "demo-footer-title": "พร้อมเร่งความเร็วธุรกิจแล้วหรือยัง?",
-                "btn-talk": "พูดคุยกับผู้เชี่ยวชาญ"
+                "nav-home": "HOME", "nav-solutions": "SOLUTIONS", "nav-apps": "APPLICATIONS", "nav-stories": "SUCCESS STORIES", "nav-contact": "CONTACT",
+                "btn-build": "LET'S BUILD",
+                "hero-title": 'ปลดล็อกศักยภาพธุรกิจคุณด้วย<br><span>NFlowdigital</span>',
+                "hero-desc": "เปลี่ยนงานหลังบ้านให้เป็นระบบอัจฉริยะ<br>พร้อมสร้างแบรนด์ที่โดดเด่น",
+                "lbl-intel": "OUR INTELLIGENCE",
+                "c1-t": "AppSheet<br>Automation", "c1-d": "เปลี่ยนงานเอกสารมือให้เป็นระบบอัตโนมัติรวดเร็ว",
+                "c2-t": "Digital Branding<br>& Web", "c2-d": "ออกแบบเว็บไซต์และภาพลักษณ์องค์กรให้ทันสมัย",
+                "c3-t": "Workflow<br>Consulting", "c3-d": "ให้คำปรึกษาการวางระบบงานหลังบ้านอย่างเป็นรูปธรรม",
+                "perm-text": "ระบบจัดการสิทธิ์ความปลอดภัยข้อมูลรัดกุมระดับสูง",
+                "lbl-demo": "LIVE DEMO",
+                "acc-title": "READY TO ACCELERATE?",
+                "btn-talk": "TALK TO AN EXPERT"
             },
             en: {
                 "nav-home": "HOME", "nav-solutions": "SOLUTIONS", "nav-apps": "APPLICATIONS", "nav-stories": "SUCCESS STORIES", "nav-contact": "CONTACT",
-                "btn-let-build": "LET'S BUILD",
-                "hero-title": 'Unlock Your Business Potential with <span>NFlowdigital</span>',
-                "hero-desc": "Transform backend operations into intelligent automation while building a standout brand.",
-                "cards-label": "OUR INTELLIGENCE",
-                "card1-title": "AppSheet Automation", "card1-desc": "Automate manual paperwork into fast, reliable systems.",
-                "card2-title": "Digital Branding & Web", "card2-desc": "Modern web design & identity crafted for growth.",
-                "card3-title": "Workflow Consulting", "card3-desc": "Expert advice to optimize your business workflow.",
-                "demo-label": "LIVE DEMO",
-                "demo-footer-title": "READY TO ACCELERATE?",
+                "btn-build": "LET'S BUILD",
+                "hero-title": 'Unlock Your Business Potential with<br><span>NFlowdigital</span>',
+                "hero-desc": "Transform backend operations into intelligent automation<br>while building a standout brand.",
+                "lbl-intel": "OUR INTELLIGENCE",
+                "c1-t": "AppSheet<br>Automation", "c1-d": "Automate manual paperwork into fast, reliable systems.",
+                "c2-t": "Digital Branding<br>& Web", "c2-d": "Modern web design & identity crafted for growth.",
+                "c3-t": "Workflow<br>Consulting", "c3-d": "Expert advice to optimize your business workflow.",
+                "perm-text": "Granular permissions illustrate granular permissions and security",
+                "lbl-demo": "LIVE DEMO",
+                "acc-title": "READY TO ACCELERATE?",
                 "btn-talk": "TALK TO AN EXPERT"
             },
             ja: {
                 "nav-home": "ホーム", "nav-solutions": "ソリューション", "nav-apps": "アプリ", "nav-stories": "実績", "nav-contact": "お問い合わせ",
-                "btn-let-build": "システム構築",
-                "hero-title": 'ビジネスの可能性を解き放つ <span>NFlowdigital</span>',
-                "hero-desc": "バックオフィス業務をインテリジェントな自動化システムへ変換し、際立つブランドを構築します。",
-                "cards-label": "サービス一覧",
-                "card1-title": "AppSheet 自動化", "card1-desc": "手作業の書類業務を迅速な自動化システムへ。",
-                "card2-title": "ブランディング & Web", "card2-desc": "成長のための洗練されたWebデザインとブランド構築。",
-                "card3-title": "コンサルティング", "card3-desc": "業務効率化のための具体的なワークフロー設計。",
-                "demo-label": "ライブデモ",
-                "demo-footer-title": "成長を加速させる準備はできましたか？",
+                "btn-build": "システム構築",
+                "hero-title": 'ビジネスの可能性を解き放つ<br><span>NFlowdigital</span>',
+                "hero-desc": "バックオフィス業務を自動化し<br>際立つブランドを構築します。",
+                "lbl-intel": "サービス一覧",
+                "c1-t": "AppSheet<br>自動化", "c1-d": "手作業の書類業務を迅速な自動化システムへ。",
+                "c2-t": "ブランディング<br>& Web", "c2-d": "成長のための洗練されたWebデザイン構築。",
+                "c3-t": "コンサル<br>ティング", "c3-d": "業務効率化のための具体的なバックオフィス設計。",
+                "perm-text": "高度なデータアクセス権限管理とセキュリティ",
+                "lbl-demo": "ライブデモ",
+                "acc-title": "成長を加速させますか？",
                 "btn-talk": "専門家に相談する"
             }
         };
