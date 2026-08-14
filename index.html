@@ -12,8 +12,9 @@
 
         /* Header Navigation */
         header { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; background: transparent; width: 100%; }
-        .logo { font-size: 18px; font-weight: 700; color: #fff; text-decoration: none; display: flex; align-items: center; gap: 8px; }
-        .logo img { height: 32px; width: auto; object-fit: contain; }
+        .logo-link { display: flex; align-items: center; text-decoration: none; }
+        .logo-img { height: 42px; width: auto; object-fit: contain; border-radius: 6px; transition: transform 0.3s ease; }
+        .logo-img:hover { transform: scale(1.04); }
         
         nav { display: flex; align-items: center; gap: 18px; }
         nav a { color: #8a99ad; text-decoration: none; font-size: 11px; font-weight: 600; letter-spacing: 0.5px; transition: 0.3s; }
@@ -78,9 +79,9 @@
 
     <!-- Header Navigation -->
     <header>
-        <!-- 📍 จุดใส่โลโก้จริง: ถ้าอัปโหลด logo.png แล้ว สามารถใช้แท็ก <img> นี้ได้เลย -->
-        <a href="#" class="logo">
-            <img src="logo.png" alt="NFlowdigital" onerror="this.outerHTML='<i class=\'fa-solid fa-bolt\' style=\'color:#10b981;\'></i> NFlow<span style=\'color:#10b981;\'>digital</span>'">
+        <a href="#" class="logo-link">
+            <!-- ดึงรูปโลโก้จริง NFlowDigital LOGO.jpg -->
+            <img src="NFlowDigital LOGO.jpg" alt="NFlowDigital Logo" class="logo-img" onerror="this.onerror=null; this.src='logo.jpg';">
         </a>
         <nav>
             <a href="#" class="active" id="nav-home">HOME</a>
