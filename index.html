@@ -7,147 +7,148 @@
     <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
+        /* ================= Reset & Base ================= */
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Prompt', sans-serif; }
-        
         body { 
-            background-color: #060913; 
-            color: #ffffff; 
-            overflow-x: hidden; 
-            line-height: 1.5;
+            background-color: #0B0F19; /* โทนสีกรมท่าเข้ม ดูพรีเมียม ไม่ดำสนิท */
+            color: #E2E8F0; 
+            line-height: 1.6;
+            overflow-x: hidden;
         }
 
-        /* Ambient Lighting (Subble, Professional Glow) */
+        /* Ambient Glow Background (แสงสว่างจางๆ พื้นหลัง) */
         body::before {
             content: ''; position: absolute; top: 0; right: 0; 
-            width: 50vw; height: 600px; 
-            background: radial-gradient(circle, rgba(0, 242, 254, 0.08) 0%, transparent 70%); 
-            pointer-events: none;
+            width: 800px; height: 800px; 
+            background: radial-gradient(circle, rgba(0, 242, 254, 0.05) 0%, transparent 60%); 
+            pointer-events: none; z-index: 0;
         }
 
-        .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
 
-        /* ================= Header (ขยายพื้นที่ให้โลโก้ใหญ่) ================= */
+        /* ================= Header Navbar ================= */
         header { 
-            display: flex; justify-content: space-between; align-items: center; 
-            padding: 16px 0; position: sticky; top: 0; 
-            background: rgba(6, 9, 19, 0.9); backdrop-filter: blur(16px); z-index: 100;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            position: sticky; top: 0; 
+            background: rgba(11, 15, 25, 0.85); backdrop-filter: blur(16px); 
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            z-index: 100;
+            padding: 16px 0;
         }
+        .header-content { display: flex; justify-content: space-between; align-items: center; }
         
-        .logo-brand { display: flex; align-items: center; gap: 14px; text-decoration: none; }
-        
-        /* 📍 ขยายโลโก้ให้ใหญ่ ชัดเจน ไม่ติดกล่องดำ */
+        /* 📍 โลโก้ขยายใหญ่ได้เต็มที่ */
         .logo-img { 
-            height: 62px; 
+            height: 60px; /* ปรับขนาดความสูงโลโก้ได้ตามต้องการ */
             width: auto; 
-            object-fit: contain; 
-            mix-blend-mode: screen; 
-            filter: drop-shadow(0 0 12px rgba(0, 242, 254, 0.4));
+            border-radius: 8px; /* ลบเหลี่ยมกล่องให้ดูเนียนตา */
             transition: transform 0.3s ease;
         }
-        .logo-img:hover { transform: scale(1.03); }
+        .logo-img:hover { transform: scale(1.02); }
 
-        nav { display: flex; gap: 28px; }
-        nav a { color: #94a3b8; text-decoration: none; font-size: 13px; font-weight: 600; letter-spacing: 0.5px; transition: 0.3s; }
-        nav a:hover, nav a.active { color: #00f2fe; text-shadow: 0 0 10px rgba(0, 242, 254, 0.5); }
+        nav { display: flex; gap: 32px; }
+        nav a { color: #94A3B8; text-decoration: none; font-size: 14px; font-weight: 500; letter-spacing: 0.5px; transition: 0.3s; }
+        nav a:hover, nav a.active { color: #00F2FE; }
 
-        .header-actions { display: flex; align-items: center; gap: 16px; }
-        .lang-switch { display: flex; gap: 2px; background: rgba(255,255,255,0.05); padding: 3px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.1); }
-        .lang-btn { background: none; border: none; color: #64748b; padding: 4px 10px; border-radius: 12px; cursor: pointer; font-size: 11px; font-weight: 700; transition: 0.3s; }
-        .lang-btn.active { background: #10b981; color: #fff; box-shadow: 0 0 10px rgba(16, 185, 129, 0.5); }
+        .header-actions { display: flex; align-items: center; gap: 20px; }
+        .lang-switch { display: flex; gap: 4px; background: rgba(255,255,255,0.03); padding: 4px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.08); }
+        .lang-btn { background: none; border: none; color: #64748B; padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 12px; font-weight: 600; transition: 0.3s; }
+        .lang-btn.active { background: #1E293B; color: #00F2FE; border: 1px solid rgba(0,242,254,0.2); }
         
-        .btn-build { 
-            background: linear-gradient(135deg, #10b981, #00f2fe); 
-            color: #060913; padding: 9px 22px; border-radius: 20px; 
-            font-weight: 700; font-size: 12px; text-decoration: none; 
-            box-shadow: 0 0 16px rgba(0, 242, 254, 0.35); transition: 0.3s; 
+        .btn-primary { 
+            background: #00F2FE; color: #0B0F19; 
+            padding: 10px 24px; border-radius: 8px; 
+            font-weight: 600; font-size: 14px; text-decoration: none; 
+            transition: 0.3s; box-shadow: 0 4px 15px rgba(0, 242, 254, 0.2);
         }
-        .btn-build:hover { box-shadow: 0 0 25px rgba(0, 242, 254, 0.6); transform: translateY(-1px); }
+        .btn-primary:hover { background: #10B981; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3); transform: translateY(-2px); }
 
-        /* ================= Hero Section (กระชับ ไม่ล้น) ================= */
-        .hero { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; padding: 45px 0 35px; }
+        /* ================= Hero Section ================= */
+        .hero { padding: 100px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
         
-        .hero-text h1 { font-size: 42px; font-weight: 700; line-height: 1.2; margin-bottom: 14px; }
-        .hero-text h1 span { color: #10b981; text-shadow: 0 0 20px rgba(16, 185, 129, 0.5); }
-        .hero-text p { color: #94a3b8; font-size: 15px; line-height: 1.6; max-width: 520px; }
-
-        /* Graphic Card Modern SaaS Look */
-        .hero-banner { 
-            width: 100%; height: 230px; 
-            background: rgba(15, 23, 42, 0.6); 
-            border: 1px solid rgba(0, 242, 254, 0.25); 
-            border-radius: 18px; 
-            backdrop-filter: blur(12px);
-            box-shadow: inset 0 0 20px rgba(0, 242, 254, 0.05), 0 15px 30px rgba(0,0,0,0.4);
-            display: flex; align-items: center; justify-content: center;
-            overflow: hidden;
-            position: relative;
+        .hero-text h1 { font-size: 46px; font-weight: 700; line-height: 1.2; margin-bottom: 24px; color: #FFFFFF; }
+        .hero-text h1 span { 
+            background: linear-gradient(to right, #10B981, #00F2FE); 
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; 
         }
+        .hero-text p { font-size: 16px; color: #94A3B8; margin-bottom: 32px; max-width: 90%; }
+        
+        .perm-tag { 
+            display: inline-flex; align-items: center; gap: 12px; 
+            background: rgba(30, 41, 59, 0.5); border: 1px solid rgba(255,255,255,0.05); 
+            padding: 10px 20px; border-radius: 30px; font-size: 13px; color: #CBD5E1;
+        }
+        .perm-tag i { color: #00F2FE; font-size: 14px; }
 
-        /* ================= Content Grid ================= */
-        .main-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 35px; padding-bottom: 50px; }
-        .section-label { font-size: 11px; font-weight: 700; color: #10b981; letter-spacing: 1.5px; margin-bottom: 12px; text-transform: uppercase; }
+        /* 🖼️ กล่องใส่รูป 3D Graphic */
+        .hero-graphic-container { 
+            width: 100%; border-radius: 16px; overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5); 
+            border: 1px solid rgba(255,255,255,0.08);
+            background: #1E293B; /* สีพื้นหลังเผื่อรูปรอโหลด */
+            aspect-ratio: 4/3;
+        }
+        .hero-graphic-container img { width: 100%; height: 100%; object-fit: cover; opacity: 0.9; }
 
-        /* Cards Row */
-        .cards-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 16px; }
+        /* ================= Services Section ================= */
+        .services { padding: 60px 0; }
+        .section-title { font-size: 13px; font-weight: 700; color: #00F2FE; letter-spacing: 2px; margin-bottom: 30px; text-transform: uppercase; }
+
+        .cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
         .service-card { 
-            background: rgba(15, 23, 42, 0.5); 
-            border: 1px solid rgba(255, 255, 255, 0.08); 
-            border-radius: 14px; padding: 18px 14px; 
-            transition: 0.3s;
+            background: rgba(30, 41, 59, 0.4); 
+            border: 1px solid rgba(255, 255, 255, 0.05); 
+            border-radius: 16px; padding: 30px; transition: 0.3s;
         }
-        .service-card:hover { border-color: #10b981; background: rgba(15, 23, 42, 0.8); transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.3); }
+        .service-card:hover { 
+            background: rgba(30, 41, 59, 0.8); 
+            border-color: rgba(0, 242, 254, 0.3); 
+            transform: translateY(-5px); 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2); 
+        }
+        .card-icon { width: 48px; height: 48px; background: rgba(0, 242, 254, 0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; color: #00F2FE; margin-bottom: 20px; }
+        .service-card h3 { font-size: 18px; color: #FFFFFF; margin-bottom: 12px; font-weight: 600; }
+        .service-card p { font-size: 14px; color: #94A3B8; line-height: 1.5; }
+
+        /* ================= Live Demo Section ================= */
+        .demo-section { padding: 60px 0 100px; }
+        .demo-container { 
+            display: grid; grid-template-columns: 1fr; gap: 0; 
+            background: rgba(30, 41, 59, 0.3); border: 1px solid rgba(255, 255, 255, 0.05); 
+            border-radius: 20px; overflow: hidden;
+        }
+        .demo-top { padding: 40px; display: flex; gap: 40px; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .demo-text { flex: 0.4; }
+        .demo-text h2 { font-size: 28px; color: #fff; margin-bottom: 16px; }
+        .demo-text p { color: #94A3B8; font-size: 15px; margin-bottom: 30px; }
         
-        .card-icon-box { 
-            width: 38px; height: 38px; 
-            background: rgba(0, 242, 254, 0.1); border: 1px solid rgba(0, 242, 254, 0.3); 
-            border-radius: 10px; display: flex; align-items: center; justify-content: center; 
-            color: #00f2fe; font-size: 16px; margin-bottom: 12px; 
+        /* 🖼️ กล่องใส่รูปหน้าจอ AppSheet */
+        .demo-image-box { flex: 0.6; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+        .demo-image-box img { width: 100%; display: block; }
+
+        .demo-footer { padding: 30px; text-align: center; background: rgba(0, 242, 254, 0.02); }
+        .demo-footer h4 { font-size: 16px; color: #fff; margin-bottom: 16px; }
+
+        /* ================= Responsive ================= */
+        @media (max-width: 1024px) {
+            .hero, .demo-top { grid-template-columns: 1fr; gap: 40px; text-align: center; }
+            .hero-text p { margin: 0 auto 32px; }
+            .perm-tag { justify-content: center; }
+            nav { display: none; } /* ซ่อนเมนูบนมือถือให้ดูเรียบร้อย */
         }
-        .service-card h3 { font-size: 13px; font-weight: 700; color: #fff; margin-bottom: 6px; }
-        .service-card p { font-size: 11px; color: #64748b; line-height: 1.4; }
-
-        /* Permission Bar */
-        .perm-bar { 
-            display: inline-flex; align-items: center; gap: 10px; 
-            background: rgba(15, 23, 42, 0.5); border: 1px solid rgba(255,255,255,0.06); 
-            padding: 8px 16px; border-radius: 20px; 
-        }
-        .perm-nodes { display: flex; align-items: center; gap: 6px; color: #00f2fe; font-size: 11px; }
-        .perm-text { font-size: 10.5px; color: #94a3b8; }
-
-        /* Right Panel: Live Demo Dashboard */
-        .demo-box { 
-            background: rgba(15, 23, 42, 0.7); 
-            border: 1px solid rgba(0, 242, 254, 0.25); 
-            border-radius: 16px; padding: 14px; 
-            backdrop-filter: blur(12px);
-        }
-
-        .dashboard-ui { background: #080d1a; border-radius: 10px; border: 1px solid rgba(255,255,255,0.06); padding: 10px; margin-bottom: 12px; }
-        .ui-head { display: flex; justify-content: space-between; font-size: 10px; color: #00f2fe; font-weight: 700; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid rgba(255,255,255,0.05); }
-        .ui-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-        .ui-chart { background: rgba(255,255,255,0.02); height: 60px; border-radius: 6px; padding: 6px; display: flex; align-items: flex-end; gap: 3px; }
-        .bar { flex: 1; background: linear-gradient(to top, #10b981, #00f2fe); border-radius: 2px; }
-
-        .acc-box { background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 10px; padding: 12px; text-align: center; }
-        .acc-box h4 { font-size: 12px; font-weight: 700; color: #fff; margin-bottom: 8px; text-transform: uppercase; }
-        .btn-talk { background: #10b981; color: #060913; border: none; padding: 8px; width: 100%; border-radius: 16px; font-weight: 700; font-size: 11px; cursor: pointer; transition: 0.3s; }
-        .btn-talk:hover { background: #059669; }
-
-        @media (max-width: 900px) {
-            .hero, .main-grid { grid-template-columns: 1fr; }
-            .cards-row { grid-template-columns: 1fr; }
-            .logo-img { height: 48px; }
+        @media (max-width: 768px) {
+            .cards-grid { grid-template-columns: 1fr; }
+            .hero-text h1 { font-size: 36px; }
         }
     </style>
 </head>
 <body>
 
+    <!-- Header -->
     <header>
-        <div class="container" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+        <div class="container header-content">
             <a href="#" class="logo-brand">
-                <!-- 📍 ดึงรูปโลโก้จริง NFlowDigital LOGO.jpg ปรับขนาดใหญ่ คัดลอกลิงก์ตรง ไม่ติดกล่องดำ -->
+                <!-- 📍 ดึงรูปโลโก้จริง NFlowDigital LOGO.jpg -->
+                <!-- สามารถแก้ height ใน CSS .logo-img เพื่อปรับขนาดได้ตามต้องการ -->
                 <img src="NFlowDigital%20LOGO.jpg" alt="NFlow Digital Logo" class="logo-img" onerror="this.onerror=null; this.src='NFlowDigital LOGO.jpg';">
             </a>
             <nav>
@@ -163,97 +164,83 @@
                     <button class="lang-btn" onclick="setLanguage('en', event)">EN</button>
                     <button class="lang-btn" onclick="setLanguage('ja', event)">JA</button>
                 </div>
-                <a href="#" class="btn-build" id="btn-build">เริ่มสร้างระบบ</a>
+                <a href="#" class="btn-primary" id="btn-build">เริ่มสร้างระบบ</a>
             </div>
         </div>
     </header>
 
+    <!-- Hero Section -->
     <div class="container">
-        <!-- Hero Section -->
         <section class="hero">
             <div class="hero-text">
                 <h1 id="hero-title">ปลดล็อกศักยภาพธุรกิจคุณด้วย<br><span>NFlow Digital</span></h1>
                 <p id="hero-desc">เปลี่ยนงานหลังบ้านให้เป็นระบบอัจฉริยะ ป้องกันข้อมูลสูญหาย รัดกุม ปลอดภัย พร้อมสร้างตัวตนให้แบรนด์เติบโตอย่างยั่งยืน</p>
+                <div class="perm-tag">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span id="perm-text">ระบบกำหนดสิทธิ์การเข้าถึงข้อมูลรัดกุม ปลอดภัยสูงสุดระดับองค์กร</span>
+                </div>
             </div>
-            <div class="hero-banner">
-                <!-- 3D Flow Visual -->
-                <svg width="100%" height="100%" viewBox="0 0 500 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M0 100 C 150 20, 250 180, 500 100" stroke="#00f2fe" stroke-width="3" opacity="0.7"/>
-                    <path d="M0 120 C 180 180, 300 30, 500 110" stroke="#10b981" stroke-width="2" opacity="0.6"/>
-                    <circle cx="200" cy="80" r="6" fill="#00f2fe"/>
-                    <circle cx="320" cy="110" r="6" fill="#10b981"/>
-                    <rect x="230" y="60" width="40" height="28" rx="6" fill="#0f172a" stroke="#00f2fe" stroke-width="1.5"/>
-                </svg>
+            
+            <!-- 🖼️ ที่ใส่รูป 3D Graphic ของคุณ -->
+            <div class="hero-graphic-container">
+                <!-- ตัวอย่างรูปภาพ Placeholder (ให้คุณนำรูป 3D ของคุณมาใส่แทน URL นี้ทีหลัง) -->
+                <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1200&auto=format&fit=crop" alt="NFlow Digital Cyber Graphic">
             </div>
         </section>
+    </div>
 
-        <!-- Main Content -->
-        <section class="main-grid">
-            <!-- Left: Our Intelligence -->
-            <div>
-                <div class="section-label" id="lbl-intel">บริการและศักยภาพของเรา</div>
-                <div class="cards-row">
-                    <div class="service-card">
-                        <div class="card-icon-box"><i class="fa-solid fa-chart-line"></i></div>
-                        <h3 id="c1-t">ระบบอัตโนมัติ AppSheet</h3>
-                        <p id="c1-d">เปลี่ยนงานเอกสารมือให้เป็นระบบอัตโนมัติ ทำงานได้รวดเร็วและแม่นยำ</p>
-                    </div>
-                    <div class="service-card">
-                        <div class="card-icon-box"><i class="fa-solid fa-palette"></i></div>
-                        <h3 id="c2-t">บริการสร้างแบรนด์ & เว็บ</h3>
-                        <p id="c2-d">ออกแบบเว็บไซต์และสร้างภาพลักษณ์องค์กรให้ทันสมัย โดดเด่น</p>
-                    </div>
-                    <div class="service-card">
-                        <div class="card-icon-box"><i class="fa-solid fa-compass"></i></div>
-                        <h3 id="c3-t">ให้คำปรึกษาระบบงาน</h3>
-                        <p id="c3-d">วางแผนและปรับปรุงกระบวนการทำงานหลังบ้านอย่างเป็นรูปธรรม</p>
-                    </div>
+    <!-- Services Section -->
+    <div class="container">
+        <section class="services">
+            <div class="section-title" id="lbl-intel">บริการและศักยภาพของเรา</div>
+            <div class="cards-grid">
+                <div class="service-card">
+                    <div class="card-icon"><i class="fa-solid fa-robot"></i></div>
+                    <h3 id="c1-t">ระบบอัตโนมัติ AppSheet</h3>
+                    <p id="c1-d">เปลี่ยนงานเอกสารให้เป็นระบบอัตโนมัติ ทำงานได้รวดเร็วและแม่นยำ ลดข้อผิดพลาดจากมนุษย์</p>
                 </div>
-
-                <div class="perm-bar">
-                    <div class="perm-nodes">
-                        <i class="fa-regular fa-circle-user"></i> &gt; 
-                        <i class="fa-regular fa-circle-user"></i> &gt; 
-                        <i class="fa-solid fa-lock" style="color:#10b981;"></i>
-                    </div>
-                    <div class="perm-text" id="perm-text">ระบบกำหนดสิทธิ์การเข้าถึงข้อมูลรัดกุม ปลอดภัยสูงสุด</div>
+                <div class="service-card">
+                    <div class="card-icon"><i class="fa-solid fa-laptop-code"></i></div>
+                    <h3 id="c2-t">บริการสร้างแบรนด์ & เว็บ</h3>
+                    <p id="c2-d">ออกแบบเว็บไซต์และสร้างภาพลักษณ์องค์กรให้ทันสมัย โดดเด่น ตอบโจทย์ธุรกิจยุคดิจิทัล</p>
                 </div>
-            </div>
-
-            <!-- Right: Live Demo -->
-            <div>
-                <div class="section-label" id="lbl-demo">ตัวอย่างระบบทำงานจริง</div>
-                <div class="demo-box">
-                    <div class="dashboard-ui">
-                        <div class="ui-head">
-                            <span><i class="fa-solid fa-bolt"></i> NFlow Digital System</span>
-                            <span>LIVE</span>
-                        </div>
-                        <div class="ui-grid">
-                            <div class="ui-chart">
-                                <div class="bar" style="height: 60%;"></div>
-                                <div class="bar" style="height: 90%;"></div>
-                            </div>
-                            <div class="ui-chart">
-                                <div class="bar" style="height: 40%;"></div>
-                                <div class="bar" style="height: 75%;"></div>
-                            </div>
-                            <div class="ui-chart">
-                                <div class="bar" style="height: 85%;"></div>
-                                <div class="bar" style="height: 50%;"></div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="acc-box">
-                        <h4 id="acc-title">พร้อมยกระดับธุรกิจของคุณแล้วหรือยัง?</h4>
-                        <button class="btn-talk" id="btn-talk">ปรึกษาผู้เชี่ยวชาญฟรี</button>
-                    </div>
+                <div class="service-card">
+                    <div class="card-icon"><i class="fa-solid fa-sitemap"></i></div>
+                    <h3 id="c3-t">ให้คำปรึกษาระบบงาน</h3>
+                    <p id="c3-d">วางแผนและปรับปรุงกระบวนการทำงานหลังบ้านอย่างเป็นรูปธรรม เพื่อการเติบโตที่ยั่งยืน</p>
                 </div>
             </div>
         </section>
     </div>
 
+    <!-- Live Demo Section -->
+    <div class="container">
+        <section class="demo-section">
+            <div class="section-title" id="lbl-demo">ตัวอย่างระบบทำงานจริง</div>
+            <div class="demo-container">
+                <div class="demo-top">
+                    <div class="demo-text">
+                        <h2 id="demo-head">AppSheet Dashboard</h2>
+                        <p id="demo-sub">สัมผัสประสบการณ์การทำงานที่ลื่นไหล ด้วยหน้าจอ Dashboard ที่สรุปข้อมูลสำคัญขององค์กรไว้ในที่เดียวแบบ Real-time</p>
+                        <a href="#" class="btn-primary" style="display:inline-block; background:rgba(255,255,255,0.1); color:#fff; box-shadow:none; border:1px solid rgba(255,255,255,0.2);" id="btn-view">ดูตัวอย่างระบบ</a>
+                    </div>
+                    
+                    <!-- 🖼️ ที่ใส่รูปหน้าจอ AppSheet ของคุณ -->
+                    <div class="demo-image-box">
+                        <!-- ตัวอย่างรูปภาพ Placeholder (ให้คุณแคปหน้าจอ AppSheet มาใส่แทนที่นี่) -->
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=1200&auto=format&fit=crop" alt="AppSheet Live Demo">
+                    </div>
+                </div>
+                
+                <div class="demo-footer">
+                    <h4 id="acc-title">พร้อมยกระดับธุรกิจของคุณแล้วหรือยัง?</h4>
+                    <button class="btn-primary" id="btn-talk" style="padding: 12px 40px;">ปรึกษาผู้เชี่ยวชาญฟรี</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Script สำหรับแปลภาษา (เน้นความเป็นธรรมชาติ) -->
     <script>
         const translations = {
             th: {
@@ -261,12 +248,15 @@
                 "btn-build": "เริ่มสร้างระบบ",
                 "hero-title": 'ปลดล็อกศักยภาพธุรกิจคุณด้วย<br><span>NFlow Digital</span>',
                 "hero-desc": "เปลี่ยนงานหลังบ้านให้เป็นระบบอัจฉริยะ ป้องกันข้อมูลสูญหาย รัดกุม ปลอดภัย พร้อมสร้างตัวตนให้แบรนด์เติบโตอย่างยั่งยืน",
+                "perm-text": "ระบบกำหนดสิทธิ์การเข้าถึงข้อมูลรัดกุม ปลอดภัยสูงสุดระดับองค์กร",
                 "lbl-intel": "บริการและศักยภาพของเรา",
-                "c1-t": "ระบบอัตโนมัติ AppSheet", "c1-d": "เปลี่ยนงานเอกสารมือให้เป็นระบบอัตโนมัติ ทำงานได้รวดเร็วและแม่นยำ",
-                "c2-t": "บริการสร้างแบรนด์ & เว็บ", "c2-d": "ออกแบบเว็บไซต์และสร้างภาพลักษณ์องค์กรให้ทันสมัย โดดเด่น",
-                "c3-t": "ให้คำปรึกษาระบบงาน", "c3-d": "วางแผนและปรับปรุงกระบวนการทำงานหลังบ้านอย่างเป็นรูปธรรม",
-                "perm-text": "ระบบกำหนดสิทธิ์การเข้าถึงข้อมูลรัดกุม ปลอดภัยสูงสุด",
+                "c1-t": "ระบบอัตโนมัติ AppSheet", "c1-d": "เปลี่ยนงานเอกสารให้เป็นระบบอัตโนมัติ ทำงานได้รวดเร็วและแม่นยำ ลดข้อผิดพลาดจากมนุษย์",
+                "c2-t": "บริการสร้างแบรนด์ & เว็บ", "c2-d": "ออกแบบเว็บไซต์และสร้างภาพลักษณ์องค์กรให้ทันสมัย โดดเด่น ตอบโจทย์ธุรกิจยุคดิจิทัล",
+                "c3-t": "ให้คำปรึกษาระบบงาน", "c3-d": "วางแผนและปรับปรุงกระบวนการทำงานหลังบ้านอย่างเป็นรูปธรรม เพื่อการเติบโตที่ยั่งยืน",
                 "lbl-demo": "ตัวอย่างระบบทำงานจริง",
+                "demo-head": "AppSheet Dashboard",
+                "demo-sub": "สัมผัสประสบการณ์การทำงานที่ลื่นไหล ด้วยหน้าจอ Dashboard ที่สรุปข้อมูลสำคัญขององค์กรไว้ในที่เดียวแบบ Real-time",
+                "btn-view": "ดูตัวอย่างระบบ",
                 "acc-title": "พร้อมยกระดับธุรกิจของคุณแล้วหรือยัง?",
                 "btn-talk": "ปรึกษาผู้เชี่ยวชาญฟรี"
             },
@@ -275,13 +265,16 @@
                 "btn-build": "LET'S BUILD",
                 "hero-title": 'Unlock Your Business Potential with<br><span>NFlow Digital</span>',
                 "hero-desc": "Transform backend operations into intelligent automation, secure data with granular permissions, and build a standout brand.",
-                "lbl-intel": "OUR INTELLIGENCE",
+                "perm-text": "Enterprise-grade data security with granular access control.",
+                "lbl-intel": "OUR CAPABILITIES",
                 "c1-t": "AppSheet Automation", "c1-d": "Automate manual paperwork into fast, error-free automated workflows.",
                 "c2-t": "Digital Branding & Web", "c2-d": "Modern web design and brand identity crafted for sustainable growth.",
                 "c3-t": "Workflow Consulting", "c3-d": "Strategic consulting to optimize and streamline your business operations.",
-                "perm-text": "Granular permissions and enterprise-grade data security.",
                 "lbl-demo": "LIVE DEMO",
-                "acc-title": "READY TO ACCELERATE?",
+                "demo-head": "AppSheet Dashboard",
+                "demo-sub": "Experience seamless workflows with a real-time dashboard summarizing your critical business data in one place.",
+                "btn-view": "View Demo",
+                "acc-title": "READY TO ACCELERATE YOUR BUSINESS?",
                 "btn-talk": "TALK TO AN EXPERT"
             },
             ja: {
@@ -289,12 +282,15 @@
                 "btn-build": "システム構築",
                 "hero-title": 'ビジネスの可能性を解き放つ<br><span>NFlow Digital</span>',
                 "hero-desc": "バックオフィス業務をスマートに自動化し、高度なアクセス権限でデータを保護しながら、際立つブランドを構築します。",
+                "perm-text": "厳密なアクセス制御を備えたエンタープライズレベルのデータセキュリティ",
                 "lbl-intel": "サービス・ソリューション",
                 "c1-t": "AppSheet 業務自動化", "c1-d": "手作業の書類業務を迅速かつ正確な自動化システムへ変換。",
                 "c2-t": "Web制作・ブランディング", "c2-d": "企業の成長を加速させる洗練されたWebデザインとブランド構築。",
                 "c3-t": "業務フロー改善コンサル", "c3-d": "バックオフィス業務の最適化と効率的なワークフローを設計。",
-                "perm-text": "高度なアクセス権限管理による厳格なデータセキュリティ",
                 "lbl-demo": "ライブデモ",
+                "demo-head": "AppSheet ダッシュボード",
+                "demo-sub": "重要なビジネスデータをリアルタイムで一元管理するダッシュボードで、シームレスな業務を体験してください。",
+                "btn-view": "デモを見る",
                 "acc-title": "ビジネスの成長を加速させますか？",
                 "btn-talk": "専門家に相談する"
             }
