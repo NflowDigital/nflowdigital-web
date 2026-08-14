@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NFlowdigital | Digital Automation & Branding Solutions</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Prompt', sans-serif; }
+        body { background-color: #0b0f19; color: #ffffff; line-height: 1.6; overflow-x: hidden; }
+        
+        /* Navigation Bar */
+        header { display: flex; justify-content: space-between; align-items: center; padding: 20px 8%; background: rgba(11, 15, 25, 0.8); backdrop-filter: blur(10px); position: fixed; width: 100%; top: 0; z-index: 100; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .logo { font-size: 24px; font-weight: 700; color: #fff; text-decoration: none; display: flex; align-items: center; gap: 8px; }
+        .logo span { color: #10b981; }
+        nav a { color: #a0aec0; text-decoration: none; margin-left: 30px; font-size: 15px; transition: 0.3s; }
+        nav a:hover { color: #10b981; }
+        .btn-cta { background: linear-gradient(135deg, #10b981, #059669); color: #fff; padding: 10px 24px; border-radius: 30px; text-decoration: none; font-weight: 600; box-shadow: 0 4px 20px rgba(16, 185, 129, 0.3); transition: 0.3s; }
+        .btn-cta:hover { transform: translateY(-2px); box-shadow: 0 6px 25px rgba(16, 185, 129, 0.5); }
+
+        /* Hero Section */
+        .hero { padding: 180px 8% 100px; display: flex; flex-direction: column; align-items: center; text-align: center; position: relative; }
+        .hero::before { content: ''; position: absolute; top: 10%; width: 500px; height: 500px; background: radial-gradient(circle, rgba(16, 185, 129, 0.15) 0%, rgba(0,0,0,0) 70%); z-index: -1; }
+        .badge { background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); color: #10b981; padding: 6px 16px; border-radius: 20px; font-size: 14px; margin-bottom: 20px; display: inline-block; }
+        .hero h1 { font-size: 52px; font-weight: 700; max-width: 900px; margin-bottom: 20px; line-height: 1.2; }
+        .hero h1 span { background: linear-gradient(135deg, #10b981, #38bdf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero p { font-size: 18px; color: #94a3b8; max-width: 650px; margin-bottom: 40px; }
+
+        /* Glassmorphism Cards Section */
+        .services { padding: 60px 8% 120px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .card { background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 20px; padding: 35px; backdrop-filter: blur(12px); transition: 0.3s; position: relative; overflow: hidden; }
+        .card:hover { transform: translateY(-8px); border-color: rgba(16, 185, 129, 0.4); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); }
+        .card-icon { font-size: 36px; margin-bottom: 20px; display: inline-block; }
+        .card h3 { font-size: 22px; margin-bottom: 15px; color: #f8fafc; }
+        .card p { color: #94a3b8; font-size: 15px; }
+
+        /* Footer */
+        footer { text-align: center; padding: 40px; border-top: 1px solid rgba(255,255,255,0.05); color: #64748b; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">⚡ NFlow<span>digital</span></a>
+        <nav>
+            <a href="#services">บริการของเรา</a>
+            <a href="#appsheet">AppSheet Solutions</a>
+            <a href="#contact">ติดต่อเรา</a>
+        </nav>
+        <a href="https://line.me" target="_blank" class="btn-cta">ปรึกษาฟรี</a>
+    </header>
+
+    <section class="hero">
+        <div class="badge">🚀 Next-Gen Digital Solutions</div>
+        <h1>ปลดล็อกศักยภาพธุรกิจคุณด้วย <span>NFlowdigital</span></h1>
+        <p>เปลี่ยนงานหลังบ้านให้เป็นระบบอัจฉริยะ ป้องกันข้อมูลสูญหายด้วยระบบสิทธิ์ความปลอดภัยรัดกุม พร้อมสร้างตัวตนให้แบรนด์เติบโตอย่างยั่งยืน</p>
+        <a href="https://line.me" target="_blank" class="btn-cta" style="font-size: 18px; padding: 14px 36px;">เริ่มวางระบบวันนี้</a>
+    </section>
+
+    <section class="services" id="services">
+        <div class="card">
+            <div class="card-icon">📱</div>
+            <h3>AppSheet Automation</h3>
+            <p>เปลี่ยน Workflow ยุ่งยากและงานเอกสาร ให้เป็นแอปพลิเคชันใช้งานง่าย ควบคุมสิทธิ์การใช้งาน (Role-Based) ปลอดภัย 100%</p>
+        </div>
+        <div class="card">
+            <div class="card-icon">🎨</div>
+            <h3>Digital Branding & Web</h3>
+            <p>สร้างตัวตนออนไลน์ให้โดดเด่น น่าเชื่อถือ ด้วยเว็บไซต์และระบบดิจิทัลดีไซน์ล้ำสมัย ดึงดูดลูกค้าเป้าหมายยุคใหม่</p>
+        </div>
+        <div class="card">
+            <div class="card-icon">⚙️</div>
+            <h3>Workflow Consulting</h3>
+            <p>ให้คำปรึกษาการจัดวางระบบเชื่อมโยงข้อมูลหลังบ้าน (Database) เพื่อลดต้นทุนเวลาและเพิ่มประสิทธิภาพทีมงาน</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 NFlowdigital. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
