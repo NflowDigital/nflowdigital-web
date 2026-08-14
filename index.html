@@ -8,189 +8,180 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Prompt', sans-serif; }
-        body { background-color: #060913; color: #ffffff; overflow-x: hidden; height: 100vh; padding: 0 4%; display: flex; flex-direction: column; justify-content: space-between; }
+        body { background-color: #070b15; color: #ffffff; min-height: 100vh; overflow-x: hidden; }
+
+        /* Main Container - Lock width to center */
+        .page-container { max-width: 1200px; margin: 0 auto; padding: 15px 25px; min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between; }
 
         /* Header Navigation */
-        header { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; background: transparent; width: 100%; }
+        header { display: flex; justify-content: space-between; align-items: center; padding: 10px 0 20px; }
         .logo-link { display: flex; align-items: center; text-decoration: none; }
-        .logo-img { height: 42px; width: auto; object-fit: contain; border-radius: 6px; transition: transform 0.3s ease; }
-        .logo-img:hover { transform: scale(1.04); }
+        .logo-img { height: 42px; width: auto; object-fit: contain; }
         
-        nav { display: flex; align-items: center; gap: 18px; }
-        nav a { color: #8a99ad; text-decoration: none; font-size: 11px; font-weight: 600; letter-spacing: 0.5px; transition: 0.3s; }
-        nav a.active, nav a:hover { color: #00f2fe; border-bottom: 2px solid #00f2fe; padding-bottom: 2px; }
+        nav { display: flex; align-items: center; gap: 22px; }
+        nav a { color: #8a99ad; text-decoration: none; font-size: 11.5px; font-weight: 600; letter-spacing: 0.5px; transition: 0.3s; text-transform: uppercase; }
+        nav a.active, nav a:hover { color: #00f2fe; border-bottom: 2px solid #00f2fe; padding-bottom: 3px; }
 
-        .header-right { display: flex; align-items: center; gap: 12px; }
-        .lang-switcher { display: flex; gap: 2px; background: rgba(255,255,255,0.05); padding: 2px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); }
-        .lang-btn { background: none; border: none; color: #718096; padding: 2px 6px; border-radius: 8px; cursor: pointer; font-size: 10px; font-weight: 700; }
+        .header-right { display: flex; align-items: center; gap: 14px; }
+        .lang-switcher { display: flex; gap: 3px; background: rgba(255,255,255,0.05); padding: 3px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); }
+        .lang-btn { background: none; border: none; color: #718096; padding: 3px 8px; border-radius: 8px; cursor: pointer; font-size: 10px; font-weight: 700; }
         .lang-btn.active { background: #10b981; color: #fff; }
 
-        .btn-build { background: linear-gradient(90deg, #10b981, #00f2fe); color: #060913; padding: 5px 14px; border-radius: 16px; font-weight: 700; font-size: 10px; text-decoration: none; box-shadow: 0 0 12px rgba(0, 242, 254, 0.4); }
+        .btn-build { background: #10b981; color: #070b15; padding: 6px 18px; border-radius: 20px; font-weight: 700; font-size: 11px; text-decoration: none; box-shadow: 0 0 15px rgba(16, 185, 129, 0.5); text-transform: uppercase; }
 
         /* Top Section Grid */
-        .main-wrapper { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 20px; align-items: center; margin-top: 5px; }
-
-        .hero-text { margin-bottom: 0; }
-        .hero-title { font-size: 30px; font-weight: 700; line-height: 1.2; margin-bottom: 8px; }
-        .hero-title span { color: #00f2fe; text-shadow: 0 0 15px rgba(0,242,254,0.6); display: inline-block; }
-        .hero-desc { color: #94a3b8; font-size: 12px; line-height: 1.4; }
+        .hero-top { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: center; margin-bottom: 20px; }
+        .hero-title { font-size: 34px; font-weight: 700; line-height: 1.25; margin-bottom: 10px; }
+        .hero-title span { color: #10b981; text-shadow: 0 0 20px rgba(16, 185, 129, 0.6); display: inline-block; }
+        .hero-desc { color: #94a3b8; font-size: 13.5px; line-height: 1.5; }
 
         /* 3D Cyber Wave Graphic */
-        .cyber-wave-container { width: 100%; height: 130px; background: radial-gradient(circle at center, rgba(0, 242, 254, 0.1) 0%, transparent 70%); border-radius: 12px; border: 1px solid rgba(0, 242, 254, 0.2); position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
-        .svg-wave { width: 100%; height: 100%; }
+        .cyber-3d-graphic { width: 100%; height: 180px; background: url('https://images.unsplash.com/photo-1639762681485-074b7f938ba0?q=80&w=800&auto=format&fit=crop') center/cover; border-radius: 16px; border: 1px solid rgba(16, 185, 129, 0.4); box-shadow: 0 0 30px rgba(16, 185, 129, 0.25), inset 0 0 40px #070b15; position: relative; overflow: hidden; }
+        .cyber-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(7,11,21,0.5) 0%, rgba(16,185,129,0.2) 100%); }
 
         /* Bottom Section Grid */
-        .bottom-wrapper { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 20px; align-items: start; margin-bottom: 15px; }
-
-        .section-label { font-size: 9px; font-weight: 700; color: #10b981; letter-spacing: 1px; margin-bottom: 6px; text-transform: uppercase; }
+        .hero-bottom { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 30px; align-items: start; margin-bottom: 10px; }
+        .section-label { font-size: 10px; font-weight: 700; color: #10b981; letter-spacing: 1.5px; margin-bottom: 10px; text-transform: uppercase; }
         
-        .cards-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
-        .glass-card { background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(0, 242, 254, 0.3); backdrop-filter: blur(12px); border-radius: 10px; padding: 10px; box-shadow: 0 0 12px rgba(0,242,254,0.1); }
-        .card-icon { font-size: 18px; color: #00f2fe; margin-bottom: 6px; filter: drop-shadow(0 0 6px rgba(0,242,254,0.8)); }
-        .card-title { font-size: 10px; font-weight: 700; color: #fff; margin-bottom: 4px; line-height: 1.2; }
-        .card-desc { font-size: 8.5px; color: #64748b; line-height: 1.3; }
+        /* 3 Cards Horizontal Row */
+        .cards-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 12px; }
+        .glass-card { background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(16, 185, 129, 0.35); backdrop-filter: blur(12px); border-radius: 12px; padding: 14px 10px; box-shadow: 0 0 15px rgba(16,185,129,0.15); transition: 0.3s; }
+        .glass-card:hover { border-color: #10b981; box-shadow: 0 0 20px rgba(16,185,129,0.35); transform: translateY(-3px); }
+        .card-icon { font-size: 20px; color: #10b981; margin-bottom: 8px; filter: drop-shadow(0 0 8px rgba(16,185,129,0.8)); }
+        .card-title { font-size: 11px; font-weight: 700; color: #fff; margin-bottom: 4px; line-height: 1.2; }
+        .card-desc { font-size: 9px; color: #64748b; line-height: 1.3; }
 
         /* Permission Bar */
-        .permission-bar { display: flex; align-items: center; gap: 8px; background: rgba(15, 23, 42, 0.4); border: 1px solid rgba(255,255,255,0.05); padding: 5px 10px; border-radius: 15px; width: max-content; }
-        .perm-icons { display: flex; align-items: center; gap: 4px; color: #00f2fe; font-size: 10px; }
-        .perm-text { font-size: 8.5px; color: #94a3b8; }
+        .permission-bar { display: flex; align-items: center; gap: 8px; background: rgba(15, 23, 42, 0.5); border: 1px solid rgba(255,255,255,0.06); padding: 6px 12px; border-radius: 20px; width: max-content; }
+        .perm-icons { display: flex; align-items: center; gap: 4px; color: #10b981; font-size: 10px; }
+        .perm-text { font-size: 9px; color: #94a3b8; }
 
-        /* Live Demo Mockup */
-        .demo-box { background: rgba(15, 23, 42, 0.8); border: 1px solid rgba(0, 242, 254, 0.3); border-radius: 12px; padding: 8px; box-shadow: 0 0 20px rgba(0,242,254,0.15); }
-        
-        .appsheet-ui { background: #0b1329; border-radius: 6px; padding: 8px; margin-bottom: 6px; border: 1px solid rgba(255,255,255,0.05); }
-        .appsheet-header { display: flex; justify-content: space-between; align-items: center; font-size: 9px; color: #64748b; margin-bottom: 6px; }
+        /* Live Demo Dashboard Box */
+        .demo-box { background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(16, 185, 129, 0.4); border-radius: 14px; padding: 10px; box-shadow: 0 0 25px rgba(16,185,129,0.2); backdrop-filter: blur(15px); }
+        .appsheet-ui { background: #0b1329; border-radius: 8px; padding: 10px; margin-bottom: 8px; border: 1px solid rgba(255,255,255,0.05); }
+        .appsheet-header { display: flex; justify-content: space-between; align-items: center; font-size: 9.5px; color: #64748b; margin-bottom: 8px; }
         .appsheet-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
-        .chart-box { background: rgba(255,255,255,0.02); border-radius: 4px; padding: 6px; height: 50px; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; }
-        .bar { width: 100%; background: linear-gradient(to top, #00f2fe, #7000ff); border-radius: 2px; }
+        .chart-box { background: rgba(255,255,255,0.02); border-radius: 4px; padding: 6px; height: 55px; display: flex; flex-direction: column; justify-content: flex-end; gap: 3px; }
+        .bar { width: 100%; background: linear-gradient(to top, #10b981, #00f2fe); border-radius: 2px; }
 
-        .accelerate-card { background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.4); border-radius: 8px; padding: 8px; text-align: center; }
-        .acc-title { font-size: 10px; font-weight: 700; color: #fff; margin-bottom: 4px; letter-spacing: 0.5px; }
-        .btn-talk { background: #10b981; color: #060913; border: none; padding: 5px 12px; border-radius: 12px; font-weight: 700; font-size: 9.5px; cursor: pointer; box-shadow: 0 0 8px rgba(16,185,129,0.5); width: 100%; }
+        .accelerate-card { background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.4); border-radius: 10px; padding: 10px; text-align: center; }
+        .acc-title { font-size: 11px; font-weight: 700; color: #fff; margin-bottom: 6px; letter-spacing: 0.5px; }
+        .btn-talk { background: #10b981; color: #070b15; border: none; padding: 6px 14px; border-radius: 14px; font-weight: 700; font-size: 10px; cursor: pointer; box-shadow: 0 0 10px rgba(16,185,129,0.5); width: 100%; }
 
         @media (max-width: 900px) {
-            body { height: auto; }
-            .main-wrapper, .bottom-wrapper { grid-template-columns: 1fr; }
+            .hero-top, .hero-bottom { grid-template-columns: 1fr; }
             .cards-row { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Header Navigation -->
-    <header>
-        <a href="#" class="logo-link">
-            <!-- ดึงรูปโลโก้จริง NFlowDigital LOGO.jpg -->
-            <img src="NFlowDigital LOGO.jpg" alt="NFlowDigital Logo" class="logo-img" onerror="this.onerror=null; this.src='logo.jpg';">
-        </a>
-        <nav>
-            <a href="#" class="active" id="nav-home">HOME</a>
-            <a href="#" id="nav-solutions">SOLUTIONS</a>
-            <a href="#" id="nav-apps">APPLICATIONS</a>
-            <a href="#" id="nav-stories">SUCCESS STORIES</a>
-            <a href="#" id="nav-contact">CONTACT</a>
-        </nav>
-        <div class="header-right">
-            <div class="lang-switcher">
-                <button class="lang-btn active" onclick="setLanguage('th', event)">TH</button>
-                <button class="lang-btn" onclick="setLanguage('en', event)">EN</button>
-                <button class="lang-btn" onclick="setLanguage('ja', event)">JA</button>
+    <div class="page-container">
+        <!-- Header -->
+        <header>
+            <a href="#" class="logo-link">
+                <!-- ดึงรูปโลโก้ NFlowDigital LOGO.jpg จาก GitHub พร้อมแปลงรหัสเว้นวรรค -->
+                <img src="NFlowDigital%20LOGO.jpg" alt="NFlowdigital Logo" class="logo-img" onerror="this.onerror=null; this.src='NFlowDigital LOGO.jpg';">
+            </a>
+            <nav>
+                <a href="#" class="active" id="nav-home">HOME</a>
+                <a href="#" id="nav-solutions">SOLUTIONS</a>
+                <a href="#" id="nav-apps">APPLICATIONS</a>
+                <a href="#" id="nav-stories">SUCCESS STORIES</a>
+                <a href="#" id="nav-contact">CONTACT</a>
+            </nav>
+            <div class="header-right">
+                <div class="lang-switcher">
+                    <button class="lang-btn active" onclick="setLanguage('th', event)">TH</button>
+                    <button class="lang-btn" onclick="setLanguage('en', event)">EN</button>
+                    <button class="lang-btn" onclick="setLanguage('ja', event)">JA</button>
+                </div>
+                <a href="#" class="btn-build" id="btn-build">LET'S BUILD</a>
             </div>
-            <a href="#" class="btn-build" id="btn-build">LET'S BUILD</a>
-        </div>
-    </header>
+        </header>
 
-    <!-- Top Section -->
-    <div class="main-wrapper">
-        <div class="hero-text">
-            <h1 class="hero-title" id="hero-title">
-                ปลดล็อกศักยภาพธุรกิจคุณด้วย<br>
-                <span>NFlowdigital</span>
-            </h1>
-            <p class="hero-desc" id="hero-desc">
-                เปลี่ยนงานหลังบ้านให้เป็นระบบอัจฉริยะ<br>
-                พร้อมสร้างแบรนด์ที่โดดเด่น
-            </p>
-        </div>
-
-        <!-- 3D Cyber Wave Graphic -->
-        <div class="cyber-wave-container">
-            <svg class="svg-wave" viewBox="0 0 500 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M10 100 Q 100 20, 200 100 T 400 100 T 490 80" stroke="#00f2fe" stroke-width="2" opacity="0.6"/>
-                <path d="M10 120 Q 120 180, 250 90 T 480 120" stroke="#7000ff" stroke-width="2" opacity="0.5"/>
-                <circle cx="200" cy="100" r="5" fill="#00f2fe"/>
-                <circle cx="250" cy="90" r="6" fill="#10b981"/>
-                <circle cx="350" cy="70" r="4" fill="#7000ff"/>
-                <line x1="200" y1="100" x2="250" y2="90" stroke="#00f2fe" stroke-width="1.5" stroke-dasharray="4"/>
-                <rect x="220" y="40" width="50" height="30" rx="6" fill="rgba(15,23,42,0.8)" stroke="#00f2fe" stroke-width="1"/>
-            </svg>
-        </div>
-    </div>
-
-    <!-- Bottom Section -->
-    <div class="bottom-wrapper">
-        <!-- Left: OUR INTELLIGENCE -->
-        <div>
-            <div class="section-label" id="lbl-intel">OUR INTELLIGENCE</div>
-            <div class="cards-row">
-                <div class="glass-card">
-                    <div class="card-icon"><i class="fa-solid fa-chart-pie"></i></div>
-                    <div class="card-title" id="c1-t">AppSheet<br>Automation</div>
-                    <div class="card-desc" id="c1-d">เปลี่ยนงานเอกสารมือให้เป็นระบบอัตโนมัติรวดเร็ว</div>
-                </div>
-                <div class="glass-card">
-                    <div class="card-icon"><i class="fa-solid fa-paintbrush"></i></div>
-                    <div class="card-title" id="c2-t">Digital Branding<br>& Web</div>
-                    <div class="card-desc" id="c2-d">ออกแบบเว็บไซต์และภาพลักษณ์องค์กรให้ทันสมัย</div>
-                </div>
-                <div class="glass-card">
-                    <div class="card-icon"><i class="fa-solid fa-compass"></i></div>
-                    <div class="card-title" id="c3-t">Workflow<br>Consulting</div>
-                    <div class="card-desc" id="c3-d">ให้คำปรึกษาการวางระบบงานหลังบ้านอย่างเป็นรูปธรรม</div>
-                </div>
+        <!-- Top Section -->
+        <div class="hero-top">
+            <div>
+                <h1 class="hero-title" id="hero-title">
+                    ปลดล็อกศักยภาพธุรกิจคุณด้วย<br>
+                    <span>NFlowdigital</span>
+                </h1>
+                <p class="hero-desc" id="hero-desc">
+                    เปลี่ยนงานหลังบ้านให้เป็นระบบอัจฉริยะ<br>
+                    พร้อมสร้างแบรนด์ที่โดดเด่น
+                </p>
             </div>
-
-            <!-- Permission Bar -->
-            <div class="permission-bar">
-                <div class="perm-icons">
-                    <i class="fa-regular fa-user"></i> &gt; 
-                    <i class="fa-regular fa-user"></i> &gt; 
-                    <i class="fa-solid fa-lock"></i>
-                </div>
-                <div class="perm-text" id="perm-text">
-                    Granular permissions illustrate granular permissions and security
-                </div>
+            <div class="cyber-3d-graphic">
+                <div class="cyber-overlay"></div>
             </div>
         </div>
 
-        <!-- Right: LIVE DEMO -->
-        <div>
-            <div class="section-label" id="lbl-demo">LIVE DEMO</div>
-            <div class="demo-box">
-                <div class="appsheet-ui">
-                    <div class="appsheet-header">
-                        <span><i class="fa-solid fa-mobile-screen"></i> AppSheet Dashboard</span>
-                        <i class="fa-solid fa-ellipsis-vertical"></i>
+        <!-- Bottom Section -->
+        <div class="hero-bottom">
+            <!-- Left: OUR INTELLIGENCE -->
+            <div>
+                <div class="section-label" id="lbl-intel">OUR INTELLIGENCE</div>
+                <div class="cards-row">
+                    <div class="glass-card">
+                        <div class="card-icon"><i class="fa-solid fa-chart-pie"></i></div>
+                        <div class="card-title" id="c1-t">AppSheet<br>Automation</div>
+                        <div class="card-desc" id="c1-d">เปลี่ยนงานเอกสารมือให้เป็นระบบอัตโนมัติรวดเร็ว</div>
                     </div>
-                    <div class="appsheet-grid">
-                        <div class="chart-box">
-                            <div class="bar" style="height: 60%;"></div>
-                            <div class="bar" style="height: 90%;"></div>
-                        </div>
-                        <div class="chart-box">
-                            <div class="bar" style="height: 40%;"></div>
-                            <div class="bar" style="height: 75%;"></div>
-                        </div>
-                        <div class="chart-box">
-                            <div class="bar" style="height: 80%;"></div>
-                            <div class="bar" style="height: 50%;"></div>
-                        </div>
+                    <div class="glass-card">
+                        <div class="card-icon"><i class="fa-solid fa-paintbrush"></i></div>
+                        <div class="card-title" id="c2-t">Digital Branding<br>& Web</div>
+                        <div class="card-desc" id="c2-d">ออกแบบเว็บไซต์และภาพลักษณ์องค์กรให้ทันสมัย</div>
+                    </div>
+                    <div class="glass-card">
+                        <div class="card-icon"><i class="fa-solid fa-compass"></i></div>
+                        <div class="card-title" id="c3-t">Workflow<br>Consulting</div>
+                        <div class="card-desc" id="c3-d">ให้คำปรึกษาการวางระบบงานหลังบ้านอย่างเป็นรูปธรรม</div>
                     </div>
                 </div>
 
-                <div class="accelerate-card">
-                    <div class="acc-title" id="acc-title">READY TO ACCELERATE?</div>
-                    <button class="btn-talk" id="btn-talk">TALK TO AN EXPERT</button>
+                <!-- Permission Bar -->
+                <div class="permission-bar">
+                    <div class="perm-icons">
+                        <i class="fa-regular fa-user"></i> &gt; 
+                        <i class="fa-regular fa-user"></i> &gt; 
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+                    <div class="perm-text" id="perm-text">
+                        Granular permissions illustrate granular permissions and security
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right: LIVE DEMO -->
+            <div>
+                <div class="section-label" id="lbl-demo">LIVE DEMO</div>
+                <div class="demo-box">
+                    <div class="appsheet-ui">
+                        <div class="appsheet-header">
+                            <span><i class="fa-solid fa-mobile-screen"></i> AppSheet Dashboard</span>
+                            <i class="fa-solid fa-ellipsis-vertical"></i>
+                        </div>
+                        <div class="appsheet-grid">
+                            <div class="chart-box">
+                                <div class="bar" style="height: 60%;"></div>
+                                <div class="bar" style="height: 90%;"></div>
+                            </div>
+                            <div class="chart-box">
+                                <div class="bar" style="height: 40%;"></div>
+                                <div class="bar" style="height: 75%;"></div>
+                            </div>
+                            <div class="chart-box">
+                                <div class="bar" style="height: 80%;"></div>
+                                <div class="bar" style="height: 50%;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accelerate-card">
+                        <div class="acc-title" id="acc-title">READY TO ACCELERATE?</div>
+                        <button class="btn-talk" id="btn-talk">TALK TO AN EXPERT</button>
+                    </div>
                 </div>
             </div>
         </div>
