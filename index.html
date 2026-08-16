@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NFlowdigital | Digital Automation & Web Solutions</title>
+    <title>NFlowDigital | Digital Automation & Web Solutions</title>
     <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         /* ================= Reset & Base ================= */
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Prompt', sans-serif; }
         
-        body { 
+        html, body { 
             width: 100vw; 
             min-height: 100vh; 
             background-color: #040814; 
@@ -31,10 +31,10 @@
         /* ================= Header Navbar ================= */
         header { display: flex; justify-content: space-between; align-items: center; height: 50px; }
         .logo-box { display: flex; align-items: center; text-decoration: none; }
-        .logo-img { height: 42px; width: auto; mix-blend-mode: screen; filter: drop-shadow(0 0 10px rgba(0, 242, 254, 0.7)); }
+        .logo-img { height: 44px; width: auto; mix-blend-mode: screen; filter: drop-shadow(0 0 10px rgba(0, 242, 254, 0.7)); }
 
         nav { display: flex; gap: 24px; }
-        nav a { color: #cbd5e1; text-decoration: none; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; transition: 0.3s; }
+        nav a { color: #cbd5e1; text-decoration: none; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; transition: 0.3s; }
         nav a.active, nav a:hover { color: #00f2fe; text-shadow: 0 0 10px rgba(0, 242, 254, 0.8); border-bottom: 2px solid #00f2fe; padding-bottom: 2px; }
 
         .header-right { display: flex; align-items: center; gap: 14px; }
@@ -42,26 +42,26 @@
         .lang-btn { background: none; border: none; color: #94a3b8; padding: 2px 10px; border-radius: 10px; cursor: pointer; font-size: 11px; font-weight: 700; transition: 0.3s; }
         .lang-btn.active { background: #10b981; color: #fff; box-shadow: 0 0 10px rgba(16, 185, 129, 0.6); }
 
-        .btn-build { background: linear-gradient(135deg, #10b981, #00f2fe); color: #040814; padding: 7px 20px; border-radius: 20px; font-weight: 700; font-size: 11px; text-decoration: none; box-shadow: 0 0 16px rgba(0, 242, 254, 0.5); text-transform: uppercase; }
+        .btn-build { background: linear-gradient(135deg, #10b981, #00f2fe); color: #040814; padding: 8px 20px; border-radius: 20px; font-weight: 700; font-size: 12px; text-decoration: none; box-shadow: 0 0 16px rgba(0, 242, 254, 0.5); text-transform: uppercase; }
 
-        /* ================= Desktop Layout (Strict 2 Columns) ================= */
-        main { display: grid; grid-template-columns: 55% 45%; gap: 24px; padding: 14px 0; align-items: stretch; flex: 1; }
+        /* ================= Desktop Layout (Strict 2 Columns Side-by-Side) ================= */
+        main { display: grid; grid-template-columns: 53% 47%; gap: 24px; padding: 14px 0; align-items: start; flex: 1; }
 
         /* 👈 ฝั่งซ้าย (Left Column) */
-        .left-col { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+        .left-col { display: flex; flex-direction: column; gap: 14px; }
 
         .hero-title { font-size: 28px; font-weight: 700; line-height: 1.25; color: #ffffff; }
         .brand-text { display: inline-block; }
         .brand-nflow { color: #ffffff; text-shadow: 0 0 10px rgba(255, 255, 255, 0.5); }
         .brand-digital { color: #00f2fe; text-shadow: 0 0 15px rgba(0, 242, 254, 0.9), 0 0 30px rgba(0, 242, 254, 0.5); }
 
-        .hero-desc { color: #e2e8f0; font-size: 13px; line-height: 1.5; font-weight: 400; }
+        .hero-desc { color: #e2e8f0; font-size: 13.5px; line-height: 1.5; font-weight: 400; }
 
         .value-badges { display: flex; gap: 10px; flex-wrap: wrap; }
         .v-badge { display: flex; align-items: center; gap: 6px; background: rgba(0, 242, 254, 0.1); border: 1px solid rgba(0, 242, 254, 0.3); padding: 5px 12px; border-radius: 20px; font-size: 11px; font-weight: 600; color: #00f2fe; }
 
         /* Cyber Wave Box */
-        .cyber-wave-box { width: 100%; height: 150px; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(0, 242, 254, 0.35); border-radius: 14px; box-shadow: inset 0 0 20px rgba(0, 242, 254, 0.12); backdrop-filter: blur(10px); position: relative; overflow: hidden; }
+        .cyber-wave-box { width: 100%; height: 155px; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(0, 242, 254, 0.35); border-radius: 14px; box-shadow: inset 0 0 20px rgba(0, 242, 254, 0.12); backdrop-filter: blur(10px); position: relative; overflow: hidden; }
 
         /* AppSheet Demo Panel */
         .section-tag { font-size: 11px; font-weight: 700; color: #10b981; letter-spacing: 1px; text-transform: uppercase; text-shadow: 0 0 8px rgba(16, 185, 129, 0.6); margin-bottom: 6px; }
@@ -69,14 +69,14 @@
         .demo-panel { background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(0, 242, 254, 0.4); border-radius: 14px; padding: 12px; box-shadow: 0 0 25px rgba(0, 242, 254, 0.15); }
         .appsheet-ui { background: #080d1a; border-radius: 8px; border: 1px solid rgba(255,255,255,0.08); overflow: hidden; margin-bottom: 10px; }
         .app-nav { background: #0f172a; padding: 6px 12px; display: flex; justify-content: space-between; align-items: center; font-size: 10px; border-bottom: 1px solid rgba(255,255,255,0.05); }
-        .app-body { display: grid; grid-template-columns: 22% 1fr; height: 105px; }
+        .app-body { display: grid; grid-template-columns: 22% 1fr; height: 110px; }
         .app-sidebar { background: rgba(255,255,255,0.02); border-right: 1px solid rgba(255,255,255,0.05); padding: 8px; display: flex; flex-direction: column; gap: 4px; font-size: 9px; color: #94a3b8; }
         .menu-item { display: flex; align-items: center; gap: 4px; padding: 3px 5px; border-radius: 4px; }
         .menu-item.active { background: rgba(0,242,254,0.2); color: #00f2fe; font-weight: 600; }
         .app-charts { padding: 8px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
         .chart-box { background: rgba(255,255,255,0.03); border-radius: 6px; padding: 6px; display: flex; flex-direction: column; justify-content: space-between; }
         .chart-head { font-size: 8px; color: #cbd5e1; font-weight: 600; }
-        .chart-bars { height: 35px; display: flex; align-items: flex-end; gap: 2px; }
+        .chart-bars { height: 38px; display: flex; align-items: flex-end; gap: 2px; }
 
         .acc-footer { background: linear-gradient(135deg, rgba(16,185,129,0.2), rgba(0,242,254,0.1)); border: 1px solid rgba(16, 185, 129, 0.4); border-radius: 12px; padding: 10px; text-align: center; }
         .acc-footer h4 { font-size: 11px; color: #ffffff; margin-bottom: 6px; text-transform: uppercase; font-weight: 700; }
@@ -89,31 +89,36 @@
         .perm-lock { width: 22px; height: 22px; background: linear-gradient(135deg, #00f2fe, #a855f7); border-radius: 5px; display: flex; align-items: center; justify-content: center; color: #040814; font-size: 10px; box-shadow: 0 0 10px rgba(0,242,254,0.6); }
         .perm-text { font-size: 10px; color: #f1f5f9; font-weight: 500; }
 
-        /* 👉 ฝั่งขวา (Right Column): 3 การ์ดบริการ */
-        .right-col { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+        /* 👉 ฝั่งขวา (Right Column): การ์ดเนื้อหาแน่น เต็มกล่อง ไม่โหวงเหวง */
+        .right-col { display: flex; flex-direction: column; gap: 12px; }
 
-        .cards-stack { display: flex; flex-direction: column; gap: 12px; flex: 1; justify-content: space-between; }
+        .cards-stack { display: flex; flex-direction: column; gap: 14px; }
         
+        /* 📍 การ์ดขนาดใหญ่ + เนื้อหาแน่นเต็มพื้นที่ + ฟอนต์ชัดเจน */
         .card-vertical { 
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(15, 23, 42, 0.85)); 
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(15, 23, 42, 0.9)); 
             border: 1px solid rgba(0, 242, 254, 0.4); 
             border-radius: 16px; 
-            padding: 18px 16px; 
+            padding: 18px 20px; 
             position: relative; 
             box-shadow: 0 10px 25px rgba(0,0,0,0.5);
             display: flex;
-            align-items: center;
-            gap: 14px;
-            flex: 1;
+            align-items: flex-start;
+            gap: 16px;
             transition: 0.3s;
         }
         .card-vertical::before { content: ''; position: absolute; top: -1px; left: -1px; width: 14px; height: 14px; border-top: 2px solid #00f2fe; border-left: 2px solid #00f2fe; border-top-left-radius: 16px; box-shadow: -2px -2px 6px #00f2fe; }
         .card-vertical::after { content: ''; position: absolute; bottom: -1px; right: -1px; width: 14px; height: 14px; border-bottom: 2px solid #00f2fe; border-right: 2px solid #00f2fe; border-bottom-right-radius: 16px; box-shadow: 2px 2px 6px #00f2fe; }
         .card-vertical:hover { border-color: #10b981; transform: translateX(4px); box-shadow: 0 0 25px rgba(16, 185, 129, 0.4); }
 
-        .card-icon-wrapper { flex-shrink: 0; }
-        .card-title { font-size: 14px; font-weight: 700; color: #ffffff; margin-bottom: 4px; letter-spacing: 0.3px; }
-        .card-desc { font-size: 11px; color: #f1f5f9; line-height: 1.45; font-weight: 400; }
+        .card-icon-wrapper { flex-shrink: 0; padding-top: 2px; }
+        .card-title { font-size: 17px; font-weight: 700; color: #ffffff; margin-bottom: 6px; letter-spacing: 0.3px; }
+        .card-desc { font-size: 13px; color: #e2e8f0; line-height: 1.5; font-weight: 400; margin-bottom: 8px; }
+        
+        /* รายการฟีเจอร์ย่อย (Feature Bullet List) เติมเต็มพื้นที่ให้กล่องดูมีคุณค่า */
+        .feature-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+        .feature-list li { font-size: 12px; color: #00f2fe; display: flex; align-items: center; gap: 6px; font-weight: 500; }
+        .feature-list li i { font-size: 10px; color: #10b981; }
 
         /* ================= Copyright Footer ================= */
         footer { 
@@ -131,9 +136,9 @@
             html, body { height: auto; overflow-y: auto; }
             .wrapper { height: auto; padding: 12px 16px; }
             header { flex-wrap: wrap; gap: 10px; height: auto; justify-content: space-between; }
-            nav { display: none; } /* ซ่อนเมนูกลางบนมือถือเพื่อความเป็นระเบียบ */
+            nav { display: none; }
             
-            main { grid-template-columns: 1fr; gap: 20px; } /* ปรับเป็น 1 คอลัมน์บนมือถือ */
+            main { grid-template-columns: 1fr; gap: 20px; }
             
             .hero-title { font-size: 22px; }
             .hero-desc { font-size: 12px; }
@@ -141,8 +146,8 @@
             
             .perm-bar { width: 100%; justify-content: center; }
             .card-vertical { padding: 14px; }
-            .card-title { font-size: 13px; }
-            .card-desc { font-size: 10.5px; }
+            .card-title { font-size: 15px; }
+            .card-desc { font-size: 12px; }
         }
     </style>
 </head>
@@ -172,21 +177,21 @@
         </header>
 
         <main>
-            <!-- 👈 ฝั่งซ้าย (Left Column): Text + Cyber Wave + AppSheet Demo + Perm Bar -->
+            <!-- 👈 ฝั่งซ้าย (Left Column) -->
             <div class="left-col">
                 <div>
                     <h1 class="hero-title" id="hero-title">
-                        เปลี่ยนงานหลังบ้านยุ่งยาก ให้เป็นระบบอัตโนมัติด้วย<br>
+                        เปลี่ยนงานกระดาษและ Excel ยุ่งยาก ให้เป็นระบบอัจฉริยะด้วย<br>
                         <span class="brand-text"><span class="brand-nflow">NFlow</span><span class="brand-digital">Digital</span></span>
                     </h1>
                     <p class="hero-desc" id="hero-desc">
-                        ยกระดับธุรกิจด้วยแอปพลิเคชัน AppSheet สั่งทำเฉพาะองค์กร เปลี่ยนกระดาษและ Excel ยุ่งยาก ให้เป็นระบบอัจฉริยะ ข้อมูลปลอดภัย 100%
+                        ผู้เชี่ยวชาญการพัฒนาระบบ AppSheet สั่งทำเฉพาะองค์กร เปลี่ยนระบบ VMS สแกน QR Code, การจัดการคิว และฐานข้อมูลหลังบ้านให้ทำงานอัตโนมัติ 100%
                     </p>
                     
                     <div class="value-badges">
                         <div class="v-badge"><i class="fa-solid fa-bolt"></i> <span id="vb-1">ทำงานไวขึ้น 10 เท่า</span></div>
-                        <div class="v-badge"><i class="fa-solid fa-shield-halved"></i> <span id="vb-2">ข้อมูลไม่สูญหาย 100%</span></div>
-                        <div class="v-badge"><i class="fa-solid fa-mobile-screen"></i> <span id="vb-3">ใช้งานง่ายผ่านมือถือ</span></div>
+                        <div class="v-badge"><i class="fa-solid fa-shield-halved"></i> <span id="vb-2">กำหนดสิทธิ์ล็อกลบข้อมูล</span></div>
+                        <div class="v-badge"><i class="fa-solid fa-qrcode"></i> <span id="vb-3">สแกน QR Code มือถือ</span></div>
                     </div>
                 </div>
 
@@ -207,23 +212,23 @@
 
                 <!-- รูปที่ 2: AppSheet Demo Panel -->
                 <div>
-                    <div class="section-tag" id="lbl-demo">ตัวอย่างระบบทำงานจริง</div>
+                    <div class="section-tag" id="lbl-demo">ตัวอย่างระบบทำงานจริง (AppSheet Live VMS System)</div>
                     <div class="demo-panel">
                         <div class="appsheet-ui">
                             <div class="app-nav">
                                 <div style="color:#00f2fe; font-weight:700;"><i class="fa-solid fa-bolt"></i> AppSheet Live System</div>
-                                <div style="display:flex; gap:10px;"><i class="fa-solid fa-magnifying-glass"></i><i class="fa-regular fa-bell"></i><i class="fa-solid fa-circle-user" style="color:#00f2fe;"></i></div>
+                                <div style="display:flex; gap:10px;"><i class="fa-solid fa-qrcode"></i><i class="fa-regular fa-bell"></i><i class="fa-solid fa-circle-user" style="color:#00f2fe;"></i></div>
                             </div>
                             <div class="app-body">
                                 <div class="app-sidebar">
-                                    <div class="menu-item active"><i class="fa-solid fa-database"></i> <span id="am-1">ข้อมูล</span></div>
-                                    <div class="menu-item"><i class="fa-solid fa-diagram-project"></i> <span id="am-2">เวิร์กโฟลว์</span></div>
+                                    <div class="menu-item active"><i class="fa-solid fa-users"></i> <span id="am-1">ผู้มาติดต่อ</span></div>
+                                    <div class="menu-item"><i class="fa-solid fa-diagram-project"></i> <span id="am-2">คิว Onsite</span></div>
                                     <div class="menu-item"><i class="fa-solid fa-chart-simple"></i> <span id="am-3">รายงาน</span></div>
                                     <div class="menu-item"><i class="fa-solid fa-gear"></i> <span id="am-4">ตั้งค่า</span></div>
                                 </div>
                                 <div class="app-charts">
                                     <div class="chart-box">
-                                        <div class="chart-head" id="ac-1">ปริมาณการใช้งาน</div>
+                                        <div class="chart-head" id="ac-1">ปริมาณผู้มาติดต่อ</div>
                                         <div class="chart-bars">
                                             <svg width="100%" height="100%" viewBox="0 0 60 30" preserveAspectRatio="none">
                                                 <path d="M0 25 Q 15 5, 30 18 T 60 5 L 60 30 L 0 30 Z" fill="rgba(0,242,254,0.3)"/>
@@ -232,7 +237,7 @@
                                         </div>
                                     </div>
                                     <div class="chart-box">
-                                        <div class="chart-head" id="ac-2">ธุรกรรมระบบ</div>
+                                        <div class="chart-head" id="ac-2">สถานะ Onsite</div>
                                         <div class="chart-bars">
                                             <div style="width:25%; height:60%; background:#10b981;"></div>
                                             <div style="width:25%; height:90%; background:#00f2fe;"></div>
@@ -267,11 +272,11 @@
                     <div class="perm-avatar"><i class="fa-regular fa-user"></i></div>
                     <span style="color:#64748b; font-size:10px;">&gt;</span>
                     <div class="perm-lock"><i class="fa-solid fa-lock"></i></div>
-                    <div class="perm-text" id="perm-text">ระบบกำหนดสิทธิ์การเข้าถึงข้อมูลรัดกุม ปลอดภัยสูงสุดระดับองค์กร</div>
+                    <div class="perm-text" id="perm-text">ระบบกำหนดสิทธิ์การเข้าถึง ล็อกปุ่มลบ ปลอดภัยสูงสุดระดับองค์กร</div>
                 </div>
             </div>
 
-            <!-- 👉 ฝั่งขวา (Right Column): 3 การ์ดบริการกล่องใหญ่ -->
+            <!-- 👉 ฝั่งขวา (Right Column): การ์ดเนื้อหาแน่น เต็มกล่อง คุ้มพื้นที่ -->
             <div class="right-col">
                 <div class="section-tag" id="lbl-intel">บริการและโซลูชันของเรา</div>
                 
@@ -279,43 +284,58 @@
                     <!-- Card 1 -->
                     <div class="card-vertical">
                         <div class="card-icon-wrapper">
-                            <svg viewBox="0 0 40 40" width="42" height="42" style="filter:drop-shadow(0 0 8px rgba(0,242,254,0.6));">
+                            <svg viewBox="0 0 40 40" width="48" height="48" style="filter:drop-shadow(0 0 8px rgba(0,242,254,0.6));">
                                 <rect x="2" y="2" width="26" height="18" rx="4" fill="rgba(0,242,254,0.2)" stroke="#00f2fe" stroke-width="2"/>
                                 <path d="M 6 14 L 12 8 L 18 12 L 26 6" fill="none" stroke="#00f2fe" stroke-width="2.5"/>
                                 <circle cx="28" cy="24" r="7" fill="none" stroke="#a855f7" stroke-width="3"/>
                             </svg>
                         </div>
-                        <div>
+                        <div style="flex:1;">
                             <div class="card-title" id="c1-t">AppSheet Automation</div>
-                            <div class="card-desc" id="c1-d">เปลี่ยนกระดาษและ Excel ยุ่งยาก ให้เป็นแอปมือถือ<br>อนุมัติงานรวดเร็ว ทำงานอัตโนมัติ 100%<br>ช่วยลดขั้นตอนซ้ำซ้อนอย่างเห็นผล</div>
+                            <div class="card-desc" id="c1-d">พัฒนาระบบ AppSheet สั่งทำเฉพาะองค์กร เปลี่ยนกระดาษและ Excel ยุ่งยาก ให้เป็นแอปมือถืออัตโนมัติ 100%</div>
+                            <ul class="feature-list">
+                                <li><i class="fa-solid fa-check"></i> ระบบสแกน QR Code ลงทะเบียน / สั่งงาน</li>
+                                <li><i class="fa-solid fa-check"></i> อนุมัติงานไว พร้อมแจ้งเตือนผ่าน Line</li>
+                                <li><i class="fa-solid fa-check"></i> แสดงผลแดชบอร์ดสรุปยอด Real-time</li>
+                            </ul>
                         </div>
                     </div>
 
                     <!-- Card 2 -->
                     <div class="card-vertical">
                         <div class="card-icon-wrapper">
-                            <svg viewBox="0 0 40 40" width="42" height="42" style="filter:drop-shadow(0 0 8px rgba(16,185,129,0.6));">
+                            <svg viewBox="0 0 40 40" width="48" height="48" style="filter:drop-shadow(0 0 8px rgba(16,185,129,0.6));">
                                 <rect x="2" y="6" width="28" height="18" rx="3" fill="none" stroke="#00f2fe" stroke-width="2"/>
                                 <path d="M 8 28 L 22 14 L 28 20" fill="none" stroke="#10b981" stroke-width="3"/>
                             </svg>
                         </div>
-                        <div>
-                            <div class="card-title" id="c2-t">Digital Branding & Web</div>
-                            <div class="card-desc" id="c2-d">ออกแบบเว็บไซต์และสร้างภาพลักษณ์องค์กรระดับพรีเมียม<br>เพิ่มความน่าเชื่อถือให้กับแบรนด์<br>ช่วยให้ปิดการขายได้ง่ายและรวดเร็วยิ่งขึ้น</div>
+                        <div style="flex:1;">
+                            <div class="card-title" id="c2-t">Digital Branding & Web Integration</div>
+                            <div class="card-desc" id="c2-d">ออกแบบเว็บไซต์และหน้าจอ UI/UX ระดับพรีเมียม เพิ่มความน่าเชื่อถือ ปิดการขายง่ายยิ่งขึ้น</div>
+                            <ul class="feature-list">
+                                <li><i class="fa-solid fa-check"></i> เว็บไซต์รองรับมือถือ Responsive 100%</li>
+                                <li><i class="fa-solid fa-check"></i> เชื่อมต่อฐานข้อมูล AppSheet & Cloud API</li>
+                                <li><i class="fa-solid fa-check"></i> เสริมภาพลักษณ์แบรนด์ให้โดดเด่น น่าเชื่อถือ</li>
+                            </ul>
                         </div>
                     </div>
 
                     <!-- Card 3 -->
                     <div class="card-vertical">
                         <div class="card-icon-wrapper">
-                            <svg viewBox="0 0 40 40" width="42" height="42" style="filter:drop-shadow(0 0 8px rgba(0,242,254,0.6));">
+                            <svg viewBox="0 0 40 40" width="48" height="48" style="filter:drop-shadow(0 0 8px rgba(0,242,254,0.6));">
                                 <circle cx="18" cy="18" r="14" fill="none" stroke="#00f2fe" stroke-width="2"/>
                                 <polygon points="18,8 22,22 18,19 14,22" fill="#a855f7"/>
                             </svg>
                         </div>
-                        <div>
-                            <div class="card-title" id="c3-t">Workflow Consulting</div>
-                            <div class="card-desc" id="c3-d">รับวางระบบและปรับปรุงกระบวนการทำงานหลังบ้านครบวงจร<br>ลดต้นทุนการดำเนินงาน<br>เพิ่มผลกำไรให้ธุรกิจอย่างยั่งยืน</div>
+                        <div style="flex:1;">
+                            <div class="card-title" id="c3-t">Workflow & Security Consulting</div>
+                            <div class="card-desc" id="c3-d">ปรึกษาการปรับแต่ง AppSheet ระดับสูง ลดขั้นตอนซ้ำซ้อน และควบคุมความปลอดภัยข้อมูลขั้นสูงสุด</div>
+                            <ul class="feature-list">
+                                <li><i class="fa-solid fa-check"></i> เขียนสูตร Slice / Row Filter กรองข้อมูลรัดกุม</li>
+                                <li><i class="fa-solid fa-check"></i> ล็อกสิทธิ์การลบ/แก้ไขตามตำแหน่งพนักงาน</li>
+                                <li><i class="fa-solid fa-check"></i> ป้องกันข้อมูลสูญหาย และลดต้นทุนหลังบ้าน</li>
+                            </ul>
                         </div>
                     </div>
                 </div>
@@ -334,17 +354,17 @@
             th: {
                 "nav-home": "หน้าแรก", "nav-solutions": "โซลูชัน", "nav-apps": "แอปพลิเคชัน", "nav-stories": "ผลงานของเรา", "nav-contact": "ติดต่อเรา",
                 "btn-build": "เริ่มสร้างระบบ",
-                "hero-title": 'เปลี่ยนงานหลังบ้านยุ่งยาก ให้เป็นระบบอัตโนมัติด้วย<br><span class="brand-text"><span class="brand-nflow">NFlow</span><span class="brand-digital">Digital</span></span>',
-                "hero-desc": "ยกระดับธุรกิจด้วยแอปพลิเคชัน AppSheet สั่งทำเฉพาะองค์กร เปลี่ยนกระดาษและ Excel ยุ่งยาก ให้เป็นระบบอัจฉริยะ ข้อมูลปลอดภัย 100%",
-                "vb-1": "ทำงานไวขึ้น 10 เท่า", "vb-2": "ข้อมูลไม่สูญหาย 100%", "vb-3": "ใช้งานง่ายผ่านมือถือ",
+                "hero-title": 'เปลี่ยนงานกระดาษและ Excel ยุ่งยาก ให้เป็นระบบอัจฉริยะด้วย<br><span class="brand-text"><span class="brand-nflow">NFlow</span><span class="brand-digital">Digital</span></span>',
+                "hero-desc": "ผู้เชี่ยวชาญการพัฒนาระบบ AppSheet สั่งทำเฉพาะองค์กร เปลี่ยนระบบ VMS สแกน QR Code, การจัดการคิว และฐานข้อมูลหลังบ้านให้ทำงานอัตโนมัติ 100%",
+                "vb-1": "ทำงานไวขึ้น 10 เท่า", "vb-2": "กำหนดสิทธิ์ล็อกลบข้อมูล", "vb-3": "สแกน QR Code มือถือ",
                 "lbl-intel": "บริการและโซลูชันของเรา",
-                "c1-t": "AppSheet Automation", "c1-d": "เปลี่ยนกระดาษและ Excel ยุ่งยาก ให้เป็นแอปมือถือ<br>อนุมัติงานรวดเร็ว ทำงานอัตโนมัติ 100%<br>ช่วยลดขั้นตอนซ้ำซ้อนอย่างเห็นผล",
-                "c2-t": "Digital Branding & Web", "c2-d": "ออกแบบเว็บไซต์และสร้างภาพลักษณ์องค์กรระดับพรีเมียม<br>เพิ่มความน่าเชื่อถือให้กับแบรนด์<br>ช่วยให้ปิดการขายได้ง่ายและรวดเร็วยิ่งขึ้น",
-                "c3-t": "Workflow Consulting", "c3-d": "รับวางระบบและปรับปรุงกระบวนการทำงานหลังบ้านครบวงจร<br>ลดต้นทุนการดำเนินงาน<br>เพิ่มผลกำไรให้ธุรกิจอย่างยั่งยืน",
-                "perm-text": "ระบบกำหนดสิทธิ์การเข้าถึงข้อมูลรัดกุม ปลอดภัยสูงสุดระดับองค์กร",
-                "lbl-demo": "ตัวอย่างระบบทำงานจริง",
-                "am-1": "ข้อมูล", "am-2": "เวิร์กโฟลว์", "am-3": "รายงาน", "am-4": "ตั้งค่า",
-                "ac-1": "ปริมาณการใช้งาน", "ac-2": "ธุรกรรมระบบ", "ac-3": "ประสิทธิภาพ",
+                "c1-t": "AppSheet Automation", "c1-d": "พัฒนาระบบ AppSheet สั่งทำเฉพาะองค์กร เปลี่ยนกระดาษและ Excel ยุ่งยาก ให้เป็นแอปมือถืออัตโนมัติ 100%",
+                "c2-t": "Digital Branding & Web Integration", "c2-d": "ออกแบบเว็บไซต์และหน้าจอ UI/UX ระดับพรีเมียม เพิ่มความน่าเชื่อถือ ปิดการขายง่ายยิ่งขึ้น",
+                "c3-t": "Workflow & Security Consulting", "c3-d": "ปรึกษาการปรับแต่ง AppSheet ระดับสูง ลดขั้นตอนซ้ำซ้อน และควบคุมความปลอดภัยข้อมูลขั้นสูงสุด",
+                "perm-text": "ระบบกำหนดสิทธิ์การเข้าถึง ล็อกปุ่มลบ ปลอดภัยสูงสุดระดับองค์กร",
+                "lbl-demo": "ตัวอย่างระบบทำงานจริง (AppSheet Live VMS System)",
+                "am-1": "ผู้มาติดต่อ", "am-2": "คิว Onsite", "am-3": "รายงาน", "am-4": "ตั้งค่า",
+                "ac-1": "ปริมาณผู้มาติดต่อ", "ac-2": "สถานะ Onsite", "ac-3": "ประสิทธิภาพ",
                 "acc-title": "พร้อมยกระดับระบบงานหลังบ้านของคุณแล้วหรือยัง?",
                 "btn-talk": "ปรึกษาทีมงานผู้เชี่ยวชาญฟรี",
                 "copyright-text": '© 2026 <span>NFlowdigital</span>. สงวนลิขสิทธิ์ทุกประการ'
@@ -352,17 +372,17 @@
             en: {
                 "nav-home": "HOME", "nav-solutions": "SOLUTIONS", "nav-apps": "APPLICATIONS", "nav-stories": "SUCCESS STORIES", "nav-contact": "CONTACT",
                 "btn-build": "LET'S BUILD",
-                "hero-title": 'Automate Complex Backend Operations with<br><span class="brand-text"><span class="brand-nflow">NFlow</span><span class="brand-digital">Digital</span></span>',
-                "hero-desc": "Empower your enterprise with custom AppSheet solutions. Convert messy paper and Excel into smart apps accessible anywhere with 100% data security.",
-                "vb-1": "10x Faster Workflows", "vb-2": "100% Zero Data Loss", "vb-3": "Mobile-First Access",
+                "hero-title": 'Automate Messy Spreadsheets & Paperwork with<br><span class="brand-text"><span class="brand-nflow">NFlow</span><span class="brand-digital">Digital</span></span>',
+                "hero-desc": "Enterprise-grade AppSheet development experts. Convert VMS, QR scanning, queue management, and backend databases into 100% automated solutions.",
+                "vb-1": "10x Faster Workflows", "vb-2": "Role-Based Deletion Locks", "vb-3": "Mobile QR Scanning",
                 "lbl-intel": "OUR CAPABILITIES & SERVICES",
-                "c1-t": "AppSheet Automation", "c1-d": "Convert tedious paper & Excel into intuitive mobile apps.<br>100% automated workflow approvals.<br>Eliminate repetitive human tasks effectively.",
-                "c2-t": "Digital Branding & Web", "c2-d": "Craft premium web design & modern corporate brand identity.<br>Build ultimate enterprise trust.<br>Accelerate customer sales conversion smoothly.",
-                "c3-t": "Workflow Consulting", "c3-d": "End-to-end backend optimization & process consulting.<br>Cut operational business costs.<br>Maximize long-term sustainable profitability.",
-                "perm-text": "Enterprise-grade data security with granular user permission management",
-                "lbl-demo": "LIVE DEMO",
-                "am-1": "Data", "am-2": "Flow", "am-3": "Report", "am-4": "Setting",
-                "ac-1": "AppSheet Traffic", "ac-2": "Transactions", "ac-3": "Performance",
+                "c1-t": "AppSheet Automation", "c1-d": "Tailor-made AppSheet development for enterprise digitizing messy spreadsheets into automated mobile apps.",
+                "c2-t": "Digital Branding & Web Integration", "c2-d": "Craft premium web design & modern UI/UX seamlessly synchronized with real-time cloud databases.",
+                "c3-t": "Workflow & Security Consulting", "c3-d": "Advanced AppSheet technical consulting, Slice formulas, Row filtering, and granular user deletion lock control.",
+                "perm-text": "Enterprise-grade security with strict role-based permission locks",
+                "lbl-demo": "AppSheet Live VMS Demo System",
+                "am-1": "Visitors", "am-2": "Onsite Queue", "am-3": "Report", "am-4": "Setting",
+                "ac-1": "Visitor Traffic", "ac-2": "Onsite Status", "ac-3": "Performance",
                 "acc-title": "READY TO ACCELERATE YOUR WORKFLOW?",
                 "btn-talk": "TALK TO AN EXPERT FREE",
                 "copyright-text": '© 2026 <span>NFlowdigital</span>. All Rights Reserved.'
@@ -370,17 +390,17 @@
             ja: {
                 "nav-home": "ホーム", "nav-solutions": "ソリューション", "nav-apps": "アプリ", "nav-stories": "実績", "nav-contact": "お問い合わせ",
                 "btn-build": "システム構築",
-                "hero-title": '複雑なバックオフィス業務を自動化する<br><span class="brand-text"><span class="brand-nflow">NFlow</span><span class="brand-digital">Digital</span></span>',
-                "hero-desc": "カスタムAppSheetソリューションでビジネスを強化。煩雑な紙やExcelをいつでもどこでも使えるスマートアプリに変換し、100%のデータセキュリティを実現します。",
-                "vb-1": "業務スピード10倍", "vb-2": "データ損失0%", "vb-3": "スマホ対応",
+                "hero-title": '手作業の書類やExcelを自動化する<br><span class="brand-text"><span class="brand-nflow">NFlow</span><span class="brand-digital">Digital</span></span>',
+                "hero-desc": "エンタープライズ向けAppSheet構築のエキスパート。VMS受付、QRスキャン、キュー管理、バックオフィス業務を100%自動化します。",
+                "vb-1": "業務スピード10倍", "vb-2": "削除権限ロック対応", "vb-3": "スマホQRスキャン",
                 "lbl-intel": "サービス・ソリューション",
-                "c1-t": "AppSheet 業務自動化", "c1-d": "煩雑な紙やExcelを直感的なアプリへ変換。<br>承認プロセスを100%自動化し、<br>重複作業と人為的ミスを大幅に削減します。",
-                "c2-t": "Web制作・ブランディング", "c2-d": "企業の信頼性を高める洗練されたWebデザイン。<br>企業のブランディングを強化し、<br>成約率と売上アップへ結びつけます。",
-                "c3-t": "業務フロー改善コンサル", "c3-d": "バックオフィス業務の一貫した再構築コンサル。<br>無駄な運用コストを削減し、<br>持続可能な収益性を最大化します。",
+                "c1-t": "AppSheet 業務自動化", "c1-d": "企業向けカスタムAppSheet開発。煩雑な紙やExcelをモバイルアプリ化し完全自動化。",
+                "c2-t": "Web制作・ブランディング", "c2-d": "高品質なWebデザインとUI/UX。リアルタイムデータベース連携で企業の信頼性を向上。",
+                "c3-t": "業務コンサル・セキュリティ", "c3-d": "高度なAppSheetカスタマイズ診断。Slice数式、Row Filtering、アクセス・削除権限の厳格な管理。",
                 "perm-text": "高度なアクセス権限管理による厳格なエンタープライズセキュリティ",
-                "lbl-demo": "ライブデモ",
-                "am-1": "データ", "am-2": "フロー", "am-3": "レポート", "am-4": "設定",
-                "ac-1": "トラフィック", "ac-2": "トランザクション", "ac-3": "パフォーマンス",
+                "lbl-demo": "AppSheet ライブ VMS システム",
+                "am-1": "来訪者", "am-2": "滞在キュー", "am-3": "レポート", "am-4": "設定",
+                "ac-1": "来訪者トラフィック", "ac-2": "滞在ステータス", "ac-3": "パフォーマンス",
                 "acc-title": "業務の成長を加速させますか？",
                 "btn-talk": "専門家に無料相談",
                 "copyright-text": '© 2026 <span>NFlowdigital</span>. All Rights Reserved.'
