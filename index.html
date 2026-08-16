@@ -10,15 +10,16 @@
         /* ================= Reset & Base ================= */
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Prompt', sans-serif; }
         
-        body { 
+        /* 🚨 ล็อค 1 หน้าจอพอดีเป๊ะ ห้ามมี Scrollbar ขวา 100% */
+        html, body { 
             width: 100vw; 
-            min-height: 100vh; 
+            height: 100vh; 
             background-color: #040814; 
             color: #ffffff; 
             display: flex;
             justify-content: center;
             align-items: center;
-            overflow-x: hidden;
+            overflow: hidden; 
             position: relative;
         }
 
@@ -26,117 +27,114 @@
         body::before { content: ''; position: absolute; top: -10vh; right: -5vw; width: 50vw; height: 50vw; background: radial-gradient(circle, rgba(0, 242, 254, 0.15) 0%, transparent 70%); pointer-events: none; z-index: 0; }
         body::after { content: ''; position: absolute; bottom: -10vh; left: -5vw; width: 50vw; height: 50vw; background: radial-gradient(circle, rgba(16, 185, 129, 0.12) 0%, transparent 70%); pointer-events: none; z-index: 0; }
 
-        .wrapper { width: 100%; max-width: 1340px; min-height: 100vh; padding: 16px 24px; display: flex; flex-direction: column; justify-content: space-between; position: relative; z-index: 1; }
+        /* 🚨 บีบ Wrapper ให้กระชับพอดีจอ */
+        .wrapper { width: 100%; max-width: 1340px; height: 100vh; padding: 1.5vh 24px; display: flex; flex-direction: column; justify-content: space-between; position: relative; z-index: 1; }
 
-        /* ================= Header Navbar (มีโลโก้) ================= */
-        header { display: flex; justify-content: space-between; align-items: center; height: 50px; }
+        /* ================= Header Navbar ================= */
+        header { display: flex; justify-content: space-between; align-items: center; height: 5vh; min-height: 40px; }
         .logo-box { display: flex; align-items: center; text-decoration: none; }
-        .logo-img { height: 44px; width: auto; mix-blend-mode: screen; filter: drop-shadow(0 0 10px rgba(0, 242, 254, 0.7)); }
+        .logo-img { height: 4.5vh; min-height: 38px; width: auto; mix-blend-mode: screen; filter: drop-shadow(0 0 10px rgba(0, 242, 254, 0.7)); }
 
         nav { display: flex; gap: 24px; }
-        nav a { color: #cbd5e1; text-decoration: none; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; transition: 0.3s; }
+        nav a { color: #cbd5e1; text-decoration: none; font-size: 1.25vh; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; transition: 0.3s; }
         nav a.active, nav a:hover { color: #00f2fe; text-shadow: 0 0 10px rgba(0, 242, 254, 0.8); border-bottom: 2px solid #00f2fe; padding-bottom: 2px; }
 
         .header-right { display: flex; align-items: center; gap: 14px; }
         .lang-switch { display: flex; gap: 2px; background: rgba(255,255,255,0.08); padding: 3px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.15); }
-        .lang-btn { background: none; border: none; color: #94a3b8; padding: 2px 10px; border-radius: 10px; cursor: pointer; font-size: 11px; font-weight: 700; transition: 0.3s; }
+        .lang-btn { background: none; border: none; color: #94a3b8; padding: 2px 10px; border-radius: 10px; cursor: pointer; font-size: 1.1vh; font-weight: 700; transition: 0.3s; }
         .lang-btn.active { background: #10b981; color: #fff; box-shadow: 0 0 10px rgba(16, 185, 129, 0.6); }
 
-        .btn-build { background: linear-gradient(135deg, #10b981, #00f2fe); color: #040814; padding: 8px 20px; border-radius: 20px; font-weight: 700; font-size: 12px; text-decoration: none; box-shadow: 0 0 16px rgba(0, 242, 254, 0.5); text-transform: uppercase; }
+        .btn-build { background: linear-gradient(135deg, #10b981, #00f2fe); color: #040814; padding: 0.8vh 20px; border-radius: 20px; font-weight: 700; font-size: 1.15vh; text-decoration: none; box-shadow: 0 0 16px rgba(0, 242, 254, 0.5); text-transform: uppercase; }
 
-        /* ================= Desktop Layout (Strict 2 Columns Side-by-Side) ================= */
-        main { display: grid; grid-template-columns: 53% 47%; gap: 24px; padding: 14px 0; align-items: start; flex: 1; }
+        /* ================= Desktop Layout (Strict 2 Columns ซ้าย-ขวา) ================= */
+        main { display: grid; grid-template-columns: 53% 47%; gap: 24px; padding: 1vh 0; align-items: stretch; flex: 1; height: calc(100vh - 10vh); }
 
         /* 👈 ฝั่งซ้าย (Left Column) */
-        .left-col { display: flex; flex-direction: column; gap: 14px; }
+        .left-col { display: flex; flex-direction: column; justify-content: space-between; height: 100%; gap: 1vh; }
 
-        .hero-title { font-size: 28px; font-weight: 700; line-height: 1.25; color: #ffffff; }
+        .hero-title { font-size: 2.8vh; font-weight: 700; line-height: 1.25; color: #ffffff; }
         .brand-text { display: inline-block; }
         .brand-nflow { color: #ffffff; text-shadow: 0 0 10px rgba(255, 255, 255, 0.5); }
         .brand-digital { color: #00f2fe; text-shadow: 0 0 15px rgba(0, 242, 254, 0.9), 0 0 30px rgba(0, 242, 254, 0.5); }
 
-        .hero-desc { color: #e2e8f0; font-size: 13.5px; line-height: 1.5; font-weight: 400; }
+        .hero-desc { color: #e2e8f0; font-size: 1.35vh; line-height: 1.45; font-weight: 400; }
 
-        .value-badges { display: flex; gap: 10px; flex-wrap: wrap; }
-        .v-badge { display: flex; align-items: center; gap: 6px; background: rgba(0, 242, 254, 0.1); border: 1px solid rgba(0, 242, 254, 0.3); padding: 5px 12px; border-radius: 20px; font-size: 11px; font-weight: 600; color: #00f2fe; }
+        .value-badges { display: flex; gap: 10px; margin-top: 0.5vh; }
+        .v-badge { display: flex; align-items: center; gap: 6px; background: rgba(0, 242, 254, 0.1); border: 1px solid rgba(0, 242, 254, 0.3); padding: 0.5vh 12px; border-radius: 20px; font-size: 1vh; font-weight: 600; color: #00f2fe; }
 
-        /* Cyber Wave Box */
-        .cyber-wave-box { width: 100%; height: 155px; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(0, 242, 254, 0.35); border-radius: 14px; box-shadow: inset 0 0 20px rgba(0, 242, 254, 0.12); backdrop-filter: blur(10px); position: relative; overflow: hidden; }
+        /* รูปที่ 1: Cyber Wave Box (🚨 ย่อส่วนลง ไม่ให้เบียดล้นขอบจอ) */
+        .cyber-wave-box { width: 100%; height: 14vh; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(0, 242, 254, 0.35); border-radius: 14px; box-shadow: inset 0 0 20px rgba(0, 242, 254, 0.12); backdrop-filter: blur(10px); position: relative; overflow: hidden; }
 
-        /* Demo Panel (White-Label) */
-        .section-tag { font-size: 11px; font-weight: 700; color: #10b981; letter-spacing: 1px; text-transform: uppercase; text-shadow: 0 0 8px rgba(16, 185, 129, 0.6); margin-bottom: 6px; }
+        /* รูปที่ 2: Demo Panel (🚨 ย่อส่วนลงให้กระชับ) */
+        .section-tag { font-size: 1.1vh; font-weight: 700; color: #10b981; letter-spacing: 1px; text-transform: uppercase; text-shadow: 0 0 8px rgba(16, 185, 129, 0.6); margin-bottom: 0.5vh; }
 
-        .demo-panel { background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(0, 242, 254, 0.4); border-radius: 14px; padding: 12px; box-shadow: 0 0 25px rgba(0, 242, 254, 0.15); }
-        .appsheet-ui { background: #080d1a; border-radius: 8px; border: 1px solid rgba(255,255,255,0.08); overflow: hidden; margin-bottom: 10px; }
-        .app-nav { background: #0f172a; padding: 6px 12px; display: flex; justify-content: space-between; align-items: center; font-size: 10px; border-bottom: 1px solid rgba(255,255,255,0.05); }
-        .app-body { display: grid; grid-template-columns: 22% 1fr; height: 110px; }
-        .app-sidebar { background: rgba(255,255,255,0.02); border-right: 1px solid rgba(255,255,255,0.05); padding: 8px; display: flex; flex-direction: column; gap: 4px; font-size: 9px; color: #94a3b8; }
+        .demo-panel { background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(0, 242, 254, 0.4); border-radius: 14px; padding: 1.2vh; box-shadow: 0 0 25px rgba(0, 242, 254, 0.15); }
+        .appsheet-ui { background: #080d1a; border-radius: 8px; border: 1px solid rgba(255,255,255,0.08); overflow: hidden; margin-bottom: 0.8vh; }
+        .app-nav { background: #0f172a; padding: 0.6vh 12px; display: flex; justify-content: space-between; align-items: center; font-size: 1vh; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .app-body { display: grid; grid-template-columns: 22% 1fr; height: 11vh; }
+        .app-sidebar { background: rgba(255,255,255,0.02); border-right: 1px solid rgba(255,255,255,0.05); padding: 0.8vh; display: flex; flex-direction: column; gap: 4px; font-size: 0.9vh; color: #94a3b8; }
         .menu-item { display: flex; align-items: center; gap: 4px; padding: 3px 5px; border-radius: 4px; }
         .menu-item.active { background: rgba(0,242,254,0.2); color: #00f2fe; font-weight: 600; }
-        .app-charts { padding: 8px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-        .chart-box { background: rgba(255,255,255,0.03); border-radius: 6px; padding: 6px; display: flex; flex-direction: column; justify-content: space-between; }
-        .chart-head { font-size: 8px; color: #cbd5e1; font-weight: 600; }
-        .chart-bars { height: 38px; display: flex; align-items: flex-end; gap: 2px; }
+        .app-charts { padding: 0.8vh; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+        .chart-box { background: rgba(255,255,255,0.03); border-radius: 6px; padding: 0.6vh; display: flex; flex-direction: column; justify-content: space-between; }
+        .chart-head { font-size: 0.8vh; color: #cbd5e1; font-weight: 600; }
+        .chart-bars { height: 3.5vh; display: flex; align-items: flex-end; gap: 2px; }
 
-        .acc-footer { background: linear-gradient(135deg, rgba(16,185,129,0.2), rgba(0,242,254,0.1)); border: 1px solid rgba(16, 185, 129, 0.4); border-radius: 12px; padding: 10px; text-align: center; }
-        .acc-footer h4 { font-size: 11px; color: #ffffff; margin-bottom: 6px; text-transform: uppercase; font-weight: 700; }
-        .btn-expert { background: #10b981; color: #040814; border: none; padding: 8px 16px; border-radius: 20px; font-weight: 700; font-size: 10px; cursor: pointer; box-shadow: 0 0 15px rgba(16, 185, 129, 0.6); width: 100%; text-transform: uppercase; transition: 0.3s; }
-        .btn-expert:hover { background: #059669; box-shadow: 0 0 25px rgba(16, 185, 129, 0.8); }
+        .acc-footer { background: linear-gradient(135deg, rgba(16,185,129,0.2), rgba(0,242,254,0.1)); border: 1px solid rgba(16, 185, 129, 0.4); border-radius: 12px; padding: 1vh; text-align: center; }
+        .acc-footer h4 { font-size: 1.1vh; color: #ffffff; margin-bottom: 0.6vh; text-transform: uppercase; font-weight: 700; }
+        .btn-expert { background: #10b981; color: #040814; border: none; padding: 0.8vh 16px; border-radius: 20px; font-weight: 700; font-size: 1vh; cursor: pointer; box-shadow: 0 0 15px rgba(16, 185, 129, 0.6); width: 100%; text-transform: uppercase; transition: 0.3s; }
 
         /* Permission Security Bar */
-        .perm-bar { display: inline-flex; align-items: center; gap: 8px; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.12); padding: 6px 12px; border-radius: 20px; width: max-content; }
-        .perm-avatar { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid #a855f7; display: flex; align-items: center; justify-content: center; font-size: 9px; color: #a855f7; }
-        .perm-lock { width: 22px; height: 22px; background: linear-gradient(135deg, #00f2fe, #a855f7); border-radius: 5px; display: flex; align-items: center; justify-content: center; color: #040814; font-size: 10px; box-shadow: 0 0 10px rgba(0,242,254,0.6); }
-        .perm-text { font-size: 10px; color: #f1f5f9; font-weight: 500; }
+        .perm-bar { display: inline-flex; align-items: center; gap: 8px; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.12); padding: 0.6vh 12px; border-radius: 20px; width: max-content; }
+        .perm-avatar { width: 2vh; height: 2vh; border-radius: 50%; border: 1.5px solid #a855f7; display: flex; align-items: center; justify-content: center; font-size: 0.9vh; color: #a855f7; }
+        .perm-lock { width: 2.2vh; height: 2.2vh; background: linear-gradient(135deg, #00f2fe, #a855f7); border-radius: 5px; display: flex; align-items: center; justify-content: center; color: #040814; font-size: 1vh; box-shadow: 0 0 10px rgba(0,242,254,0.6); }
+        .perm-text { font-size: 1vh; color: #f1f5f9; font-weight: 500; }
 
-        /* 👉 ฝั่งขวา (Right Column): 3 โซลูชัน 100% White-Label */
-        .right-col { display: flex; flex-direction: column; gap: 12px; }
-        .cards-stack { display: flex; flex-direction: column; gap: 14px; }
+        /* 👉 ฝั่งขวา (Right Column): 🚨 ขยายการ์ดให้เต็มความสูง ไม่ทิ้งพื้นที่สีดำโหว่ */
+        .right-col { display: flex; flex-direction: column; justify-content: space-between; height: 100%; }
+        
+        .cards-stack { display: flex; flex-direction: column; gap: 1.5vh; flex: 1; }
         
         .card-vertical { 
             background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(15, 23, 42, 0.9)); 
             border: 1px solid rgba(0, 242, 254, 0.4); 
             border-radius: 16px; 
-            padding: 22px 20px; 
+            padding: 2.2vh 20px; 
             position: relative; 
             box-shadow: 0 10px 25px rgba(0,0,0,0.5);
             display: flex;
-            align-items: flex-start;
+            align-items: center;
             gap: 16px;
+            flex: 1; /* 🚨 ดันกล่องให้ยืดเต็มพื้นที่แนวตั้ง */
             transition: 0.3s;
         }
         .card-vertical::before { content: ''; position: absolute; top: -1px; left: -1px; width: 14px; height: 14px; border-top: 2px solid #00f2fe; border-left: 2px solid #00f2fe; border-top-left-radius: 16px; box-shadow: -2px -2px 6px #00f2fe; }
         .card-vertical::after { content: ''; position: absolute; bottom: -1px; right: -1px; width: 14px; height: 14px; border-bottom: 2px solid #00f2fe; border-right: 2px solid #00f2fe; border-bottom-right-radius: 16px; box-shadow: 2px 2px 6px #00f2fe; }
-        .card-vertical:hover { border-color: #10b981; transform: translateX(4px); box-shadow: 0 0 25px rgba(16, 185, 129, 0.4); }
 
-        .card-icon-wrapper { flex-shrink: 0; padding-top: 2px; }
-        .card-title { font-size: 17px; font-weight: 700; color: #ffffff; margin-bottom: 8px; letter-spacing: 0.3px; }
-        .card-desc { font-size: 13px; color: #e2e8f0; line-height: 1.55; font-weight: 400; }
+        .card-icon-wrapper { flex-shrink: 0; }
+        .card-title { font-size: 1.6vh; font-weight: 700; color: #ffffff; margin-bottom: 0.6vh; letter-spacing: 0.3px; }
+        .card-desc { font-size: 1.25vh; color: #e2e8f0; line-height: 1.5; font-weight: 400; }
 
         /* ================= Copyright Footer ================= */
         footer { 
             text-align: center; 
-            padding: 10px 0 2px; 
-            font-size: 11px; 
+            padding: 1.5vh 0 0; 
+            font-size: 1vh; 
             color: #64748b; 
             border-top: 1px solid rgba(255, 255, 255, 0.05);
-            margin-top: 8px;
         }
         footer span { color: #00f2fe; font-weight: 600; }
 
-        /* ================= 📱 Mobile / Tablet Responsive Layout ================= */
+        /* ================= 📱 Mobile Layout ================= */
         @media (max-width: 968px) {
             html, body { height: auto; overflow-y: auto; }
             .wrapper { height: auto; padding: 12px 16px; }
             header { flex-wrap: wrap; gap: 10px; height: auto; justify-content: space-between; }
             nav { display: none; }
-            
-            main { grid-template-columns: 1fr; gap: 20px; }
-            
+            main { grid-template-columns: 1fr; gap: 20px; height: auto; }
             .hero-title { font-size: 22px; }
             .hero-desc { font-size: 12px; }
             .cyber-wave-box { height: 130px; }
-            
             .perm-bar { width: 100%; justify-content: center; }
             .card-vertical { padding: 16px; }
             .card-title { font-size: 15px; }
@@ -147,7 +145,7 @@
 <body>
 
     <div class="wrapper">
-        <!-- Header Nav (มีโลโก้แล้วครับ!) -->
+        <!-- Header Nav (มีโลโก้) -->
         <header>
             <a href="#" class="logo-box">
                 <img src="NFlowDigital%20LOGO.jpg" alt="NFlowDigital Logo" class="logo-img" onerror="this.onerror=null; this.src='NFlowDigital LOGO.jpg';">
@@ -203,7 +201,7 @@
                     </svg>
                 </div>
 
-                <!-- รูปที่ 2: Demo Panel (White-Label ไม่บอกชื่อแอปใดๆ) -->
+                <!-- รูปที่ 2: Demo Panel (100% White-Label) -->
                 <div>
                     <div class="section-tag" id="lbl-demo">Enterprise Architecture (ตัวอย่างระบบทำงานจริง)</div>
                     <div class="demo-panel">
@@ -261,15 +259,15 @@
                 <!-- Permission Security Bar -->
                 <div class="perm-bar">
                     <div class="perm-avatar"><i class="fa-regular fa-user"></i></div>
-                    <span style="color:#64748b; font-size:10px;">&gt;</span>
+                    <span style="color:#64748b; font-size:1vh;">&gt;</span>
                     <div class="perm-avatar"><i class="fa-regular fa-user"></i></div>
-                    <span style="color:#64748b; font-size:10px;">&gt;</span>
+                    <span style="color:#64748b; font-size:1vh;">&gt;</span>
                     <div class="perm-lock"><i class="fa-solid fa-lock"></i></div>
                     <div class="perm-text" id="perm-text">ควบคุมสิทธิ์และตรวจสอบความปลอดภัยระบบด้วยมาตรฐาน Identity-Aware Access</div>
                 </div>
             </div>
 
-            <!-- 👉 ฝั่งขวา (Right Column): 3 โซลูชัน 100% White-Label ของ NFlowDigital -->
+            <!-- 👉 ฝั่งขวา (Right Column): 🚨 การ์ดขยายเต็ม ไม่โหว่ดำ -->
             <div class="right-col">
                 <div class="section-tag" id="lbl-intel">บริการและโซลูชันของเรา</div>
                 
@@ -283,7 +281,7 @@
                             </svg>
                         </div>
                         <div>
-                            <div class="card-title" id="c1-t">Enterprise Web Portals</div>
+                            <div class="card-title" id="c1-t">พอร์ทัลเว็บองค์กร</div>
                             <div class="card-desc" id="c1-d">ระบบหน้าเว็บและพอร์ทัลองค์กรความเร็วสูง พร้อมระบบรักษาความปลอดภัย ป้องกันข้อมูลรั่วไหล</div>
                         </div>
                     </div>
@@ -298,7 +296,7 @@
                             </svg>
                         </div>
                         <div>
-                            <div class="card-title" id="c2-t">Smart Workflow & Queue Engine</div>
+                            <div class="card-title" id="c2-t">เวิร์กโฟลว์ & คิวอัจฉริยะ</div>
                             <div class="card-desc" id="c2-d">ระบบบริหารจัดการกระบวนการทำงาน คิวอัจฉริยะ และการอนุมัติงานอัตโนมัติ 100%</div>
                         </div>
                     </div>
@@ -312,7 +310,7 @@
                             </svg>
                         </div>
                         <div>
-                            <div class="card-title" id="c3-t">Secure Cloud Vault & Analytics</div>
+                            <div class="card-title" id="c3-t">คลังข้อมูลคลาวด์ & แดชบอร์ด</div>
                             <div class="card-desc" id="c3-d">ระบบฐานข้อมูลคลาวด์ความปลอดภัยสูง พร้อมแดชบอร์ดวิเคราะห์ผล โดยองค์กรเป็นเจ้าของข้อมูล 100%</div>
                         </div>
                     </div>
@@ -326,7 +324,7 @@
         </footer>
     </div>
 
-    <!-- สคริปต์ 3 ภาษา: White-Label 100% ตรงตามตารางที่อนุมัติ -->
+    <!-- 🚨 สคริปต์ 3 ภาษา: แก้รหัสหัวข้อฝั่งขวา ให้สลับภาษาได้สมบูรณ์แบบ 100% -->
     <script>
         const translations = {
             th: {
@@ -336,9 +334,9 @@
                 "hero-desc": "สร้างสถาปัตยกรรมระบบองค์กรยุคใหม่ เชื่อมโยงเวิร์กโฟลว์ หน้าเว็บพอร์ทัล และฐานข้อมูลคลาวด์ ปลอดภัยและเสถียรสูงสุด",
                 "vb-1": "ทำงานไวขึ้น 10 เท่า", "vb-2": "กำหนดสิทธิ์ความปลอดภัยรัดกุม", "vb-3": "รองรับการสแกนผ่านมือถือ",
                 "lbl-intel": "บริการและโซลูชันของเรา",
-                "c1-t": "Enterprise Web Portals", "c1-d": "ระบบหน้าเว็บและพอร์ทัลองค์กรความเร็วสูง พร้อมระบบรักษาความปลอดภัย ป้องกันข้อมูลรั่วไหล",
-                "c2-t": "Smart Workflow & Queue Engine", "c2-d": "ระบบบริหารจัดการกระบวนการทำงาน คิวอัจฉริยะ และการอนุมัติงานอัตโนมัติ 100%",
-                "c3-t": "Secure Cloud Vault & Analytics", "c3-d": "ระบบฐานข้อมูลคลาวด์ความปลอดภัยสูง พร้อมแดชบอร์ดวิเคราะห์ผล โดยองค์กรเป็นเจ้าของข้อมูล 100%",
+                "c1-t": "พอร์ทัลเว็บองค์กร", "c1-d": "ระบบหน้าเว็บและพอร์ทัลองค์กรความเร็วสูง พร้อมระบบรักษาความปลอดภัย ป้องกันข้อมูลรั่วไหล",
+                "c2-t": "เวิร์กโฟลว์ & คิวอัจฉริยะ", "c2-d": "ระบบบริหารจัดการกระบวนการทำงาน คิวอัจฉริยะ และการอนุมัติงานอัตโนมัติ 100%",
+                "c3-t": "คลังข้อมูลคลาวด์ & แดชบอร์ด", "c3-d": "ระบบฐานข้อมูลคลาวด์ความปลอดภัยสูง พร้อมแดชบอร์ดวิเคราะห์ผล โดยองค์กรเป็นเจ้าของข้อมูล 100%",
                 "perm-text": "ควบคุมสิทธิ์และตรวจสอบความปลอดภัยระบบด้วยมาตรฐาน Identity-Aware Access",
                 "lbl-demo": "Enterprise Architecture (ตัวอย่างระบบทำงานจริง)",
                 "am-1": "ฐานข้อมูล", "am-2": "เวิร์กโฟลว์", "am-3": "รายงาน", "am-4": "ตั้งค่า",
@@ -354,9 +352,9 @@
                 "hero-desc": "Deploy secure, automated, and scalable backend enterprise systems with custom web portals and cloud architecture.",
                 "vb-1": "10x Faster Workflows", "vb-2": "Enterprise Data Security", "vb-3": "Mobile & Scanner Ready",
                 "lbl-intel": "OUR CAPABILITIES & SERVICES",
-                "c1-t": "Enterprise Web Portals", "c1-d": "High-performance web portals built with enterprise-grade security and custom workflows.",
-                "c2-t": "Smart Workflow & Queue Engine", "c2-d": "Intelligent queue management, automated approvals, and real-time processing core.",
-                "c3-t": "Secure Cloud Vault & Analytics", "c3-d": "Encrypted cloud data storage and real-time analytics with 100% data ownership.",
+                "c1-t": "Enterprise Web Portals", "c1-d": "High-performance custom web portals with enterprise security and data leak protection.",
+                "c2-t": "Smart Workflow & Queue Engine", "c2-d": "Intelligent process management, automated approvals, and real-time queuing core.",
+                "c3-t": "Secure Cloud Vault & Analytics", "c3-d": "Encrypted cloud database storage and real-time analytics with 100% data ownership.",
                 "perm-text": "Govern system security and user permissions with Identity-Aware Access standards",
                 "lbl-demo": "Enterprise Architecture (Live System Demo)",
                 "am-1": "Database", "am-2": "Workflows", "am-3": "Reports", "am-4": "Settings",
@@ -372,7 +370,7 @@
                 "hero-desc": "安全でスケーラブルなバックエンドシステムを構築。Webポータルとクラウド基盤を統合します。",
                 "vb-1": "処理速度10倍向上", "vb-2": "厳格なアクセス権限管理", "vb-3": "モバイル・スキャン対応",
                 "lbl-intel": "サービス・ソリューション",
-                "c1-t": "エンタープライズ Webポータル", "c1-d": "高度なセキュリティを備えた高速Webポータル。カスタム業務フローに対応。",
+                "c1-t": "エンタープライズ Webポータル", "c1-d": "高度なセキュリティを備えた高速Webポータル。データ漏洩を防止。",
                 "c2-t": "スマートワークフロー & キューエンジン", "c2-d": "リアルタイムのキュー管理と承認プロセスの完全自動化を実現。",
                 "c3-t": "クラウドデータストレージ & 分析", "c3-d": "暗号化されたクラウドDBと分析ダッシュボード。100%のデータ所有権を保証。",
                 "perm-text": "Identity-Aware Accessによる厳格な権限とセキュリティ管理",
