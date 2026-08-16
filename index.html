@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NFlowdigital | Enterprise System Architecture</title>
+    <title>NFlowDigital | Enterprise System Architecture</title>
     <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -23,18 +23,18 @@
         }
 
         /* Ambient Glow Background */
-        body::before { content: ''; position: absolute; top: -10vh; right: -5vw; width: 50vw; height: 50vw; background: radial-gradient(circle, rgba(0, 242, 254, 0.15) 0%, transparent 70%); pointer-events: none; }
-        body::after { content: ''; position: absolute; bottom: -10vh; left: -5vw; width: 50vw; height: 50vw; background: radial-gradient(circle, rgba(16, 185, 129, 0.12) 0%, transparent 70%); pointer-events: none; }
+        body::before { content: ''; position: absolute; top: -10vh; right: -5vw; width: 50vw; height: 50vw; background: radial-gradient(circle, rgba(0, 242, 254, 0.15) 0%, transparent 70%); pointer-events: none; z-index: 0; }
+        body::after { content: ''; position: absolute; bottom: -10vh; left: -5vw; width: 50vw; height: 50vw; background: radial-gradient(circle, rgba(16, 185, 129, 0.12) 0%, transparent 70%); pointer-events: none; z-index: 0; }
 
         .wrapper { width: 100%; max-width: 1340px; min-height: 100vh; padding: 16px 24px; display: flex; flex-direction: column; justify-content: space-between; position: relative; z-index: 1; }
 
-        /* ================= Header Navbar ================= */
+        /* ================= Header Navbar (มีโลโก้) ================= */
         header { display: flex; justify-content: space-between; align-items: center; height: 50px; }
         .logo-box { display: flex; align-items: center; text-decoration: none; }
-        .logo-img { height: 42px; width: auto; mix-blend-mode: screen; filter: drop-shadow(0 0 10px rgba(0, 242, 254, 0.7)); }
+        .logo-img { height: 44px; width: auto; mix-blend-mode: screen; filter: drop-shadow(0 0 10px rgba(0, 242, 254, 0.7)); }
 
         nav { display: flex; gap: 24px; }
-        nav a { color: #cbd5e1; text-decoration: none; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; transition: 0.3s; }
+        nav a { color: #cbd5e1; text-decoration: none; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; transition: 0.3s; }
         nav a.active, nav a:hover { color: #00f2fe; text-shadow: 0 0 10px rgba(0, 242, 254, 0.8); border-bottom: 2px solid #00f2fe; padding-bottom: 2px; }
 
         .header-right { display: flex; align-items: center; gap: 14px; }
@@ -42,41 +42,41 @@
         .lang-btn { background: none; border: none; color: #94a3b8; padding: 2px 10px; border-radius: 10px; cursor: pointer; font-size: 11px; font-weight: 700; transition: 0.3s; }
         .lang-btn.active { background: #10b981; color: #fff; box-shadow: 0 0 10px rgba(16, 185, 129, 0.6); }
 
-        .btn-build { background: linear-gradient(135deg, #10b981, #00f2fe); color: #040814; padding: 7px 20px; border-radius: 20px; font-weight: 700; font-size: 11px; text-decoration: none; box-shadow: 0 0 16px rgba(0, 242, 254, 0.5); text-transform: uppercase; }
+        .btn-build { background: linear-gradient(135deg, #10b981, #00f2fe); color: #040814; padding: 8px 20px; border-radius: 20px; font-weight: 700; font-size: 12px; text-decoration: none; box-shadow: 0 0 16px rgba(0, 242, 254, 0.5); text-transform: uppercase; }
 
-        /* ================= Desktop Layout (Strict 2 Columns) ================= */
-        main { display: grid; grid-template-columns: 55% 45%; gap: 24px; padding: 14px 0; align-items: stretch; flex: 1; }
+        /* ================= Desktop Layout (Strict 2 Columns Side-by-Side) ================= */
+        main { display: grid; grid-template-columns: 53% 47%; gap: 24px; padding: 14px 0; align-items: start; flex: 1; }
 
         /* 👈 ฝั่งซ้าย (Left Column) */
-        .left-col { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+        .left-col { display: flex; flex-direction: column; gap: 14px; }
 
         .hero-title { font-size: 28px; font-weight: 700; line-height: 1.25; color: #ffffff; }
         .brand-text { display: inline-block; }
         .brand-nflow { color: #ffffff; text-shadow: 0 0 10px rgba(255, 255, 255, 0.5); }
         .brand-digital { color: #00f2fe; text-shadow: 0 0 15px rgba(0, 242, 254, 0.9), 0 0 30px rgba(0, 242, 254, 0.5); }
 
-        .hero-desc { color: #e2e8f0; font-size: 13px; line-height: 1.5; font-weight: 400; }
+        .hero-desc { color: #e2e8f0; font-size: 13.5px; line-height: 1.5; font-weight: 400; }
 
         .value-badges { display: flex; gap: 10px; flex-wrap: wrap; }
         .v-badge { display: flex; align-items: center; gap: 6px; background: rgba(0, 242, 254, 0.1); border: 1px solid rgba(0, 242, 254, 0.3); padding: 5px 12px; border-radius: 20px; font-size: 11px; font-weight: 600; color: #00f2fe; }
 
         /* Cyber Wave Box */
-        .cyber-wave-box { width: 100%; height: 150px; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(0, 242, 254, 0.35); border-radius: 14px; box-shadow: inset 0 0 20px rgba(0, 242, 254, 0.12); backdrop-filter: blur(10px); position: relative; overflow: hidden; }
+        .cyber-wave-box { width: 100%; height: 155px; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(0, 242, 254, 0.35); border-radius: 14px; box-shadow: inset 0 0 20px rgba(0, 242, 254, 0.12); backdrop-filter: blur(10px); position: relative; overflow: hidden; }
 
-        /* AppSheet Demo Panel */
+        /* Demo Panel (White-Label) */
         .section-tag { font-size: 11px; font-weight: 700; color: #10b981; letter-spacing: 1px; text-transform: uppercase; text-shadow: 0 0 8px rgba(16, 185, 129, 0.6); margin-bottom: 6px; }
 
         .demo-panel { background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(0, 242, 254, 0.4); border-radius: 14px; padding: 12px; box-shadow: 0 0 25px rgba(0, 242, 254, 0.15); }
         .appsheet-ui { background: #080d1a; border-radius: 8px; border: 1px solid rgba(255,255,255,0.08); overflow: hidden; margin-bottom: 10px; }
         .app-nav { background: #0f172a; padding: 6px 12px; display: flex; justify-content: space-between; align-items: center; font-size: 10px; border-bottom: 1px solid rgba(255,255,255,0.05); }
-        .app-body { display: grid; grid-template-columns: 22% 1fr; height: 105px; }
+        .app-body { display: grid; grid-template-columns: 22% 1fr; height: 110px; }
         .app-sidebar { background: rgba(255,255,255,0.02); border-right: 1px solid rgba(255,255,255,0.05); padding: 8px; display: flex; flex-direction: column; gap: 4px; font-size: 9px; color: #94a3b8; }
         .menu-item { display: flex; align-items: center; gap: 4px; padding: 3px 5px; border-radius: 4px; }
         .menu-item.active { background: rgba(0,242,254,0.2); color: #00f2fe; font-weight: 600; }
         .app-charts { padding: 8px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
         .chart-box { background: rgba(255,255,255,0.03); border-radius: 6px; padding: 6px; display: flex; flex-direction: column; justify-content: space-between; }
         .chart-head { font-size: 8px; color: #cbd5e1; font-weight: 600; }
-        .chart-bars { height: 35px; display: flex; align-items: flex-end; gap: 2px; }
+        .chart-bars { height: 38px; display: flex; align-items: flex-end; gap: 2px; }
 
         .acc-footer { background: linear-gradient(135deg, rgba(16,185,129,0.2), rgba(0,242,254,0.1)); border: 1px solid rgba(16, 185, 129, 0.4); border-radius: 12px; padding: 10px; text-align: center; }
         .acc-footer h4 { font-size: 11px; color: #ffffff; margin-bottom: 6px; text-transform: uppercase; font-weight: 700; }
@@ -89,31 +89,29 @@
         .perm-lock { width: 22px; height: 22px; background: linear-gradient(135deg, #00f2fe, #a855f7); border-radius: 5px; display: flex; align-items: center; justify-content: center; color: #040814; font-size: 10px; box-shadow: 0 0 10px rgba(0,242,254,0.6); }
         .perm-text { font-size: 10px; color: #f1f5f9; font-weight: 500; }
 
-        /* 👉 ฝั่งขวา (Right Column): 3 เสาหลักสถาปัตยกรรม (Cloudflare, AppSheet, Cloud DB) */
-        .right-col { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
-
-        .cards-stack { display: flex; flex-direction: column; gap: 12px; flex: 1; justify-content: space-between; }
+        /* 👉 ฝั่งขวา (Right Column): 3 โซลูชัน 100% White-Label */
+        .right-col { display: flex; flex-direction: column; gap: 12px; }
+        .cards-stack { display: flex; flex-direction: column; gap: 14px; }
         
         .card-vertical { 
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(15, 23, 42, 0.85)); 
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(15, 23, 42, 0.9)); 
             border: 1px solid rgba(0, 242, 254, 0.4); 
             border-radius: 16px; 
-            padding: 18px 16px; 
+            padding: 22px 20px; 
             position: relative; 
             box-shadow: 0 10px 25px rgba(0,0,0,0.5);
             display: flex;
-            align-items: center;
-            gap: 14px;
-            flex: 1;
+            align-items: flex-start;
+            gap: 16px;
             transition: 0.3s;
         }
         .card-vertical::before { content: ''; position: absolute; top: -1px; left: -1px; width: 14px; height: 14px; border-top: 2px solid #00f2fe; border-left: 2px solid #00f2fe; border-top-left-radius: 16px; box-shadow: -2px -2px 6px #00f2fe; }
         .card-vertical::after { content: ''; position: absolute; bottom: -1px; right: -1px; width: 14px; height: 14px; border-bottom: 2px solid #00f2fe; border-right: 2px solid #00f2fe; border-bottom-right-radius: 16px; box-shadow: 2px 2px 6px #00f2fe; }
         .card-vertical:hover { border-color: #10b981; transform: translateX(4px); box-shadow: 0 0 25px rgba(16, 185, 129, 0.4); }
 
-        .card-icon-wrapper { flex-shrink: 0; }
-        .card-title { font-size: 14px; font-weight: 700; color: #ffffff; margin-bottom: 4px; letter-spacing: 0.3px; }
-        .card-desc { font-size: 11px; color: #f1f5f9; line-height: 1.45; font-weight: 400; }
+        .card-icon-wrapper { flex-shrink: 0; padding-top: 2px; }
+        .card-title { font-size: 17px; font-weight: 700; color: #ffffff; margin-bottom: 8px; letter-spacing: 0.3px; }
+        .card-desc { font-size: 13px; color: #e2e8f0; line-height: 1.55; font-weight: 400; }
 
         /* ================= Copyright Footer ================= */
         footer { 
@@ -140,30 +138,28 @@
             .cyber-wave-box { height: 130px; }
             
             .perm-bar { width: 100%; justify-content: center; }
-            .card-vertical { padding: 14px; }
-            .card-title { font-size: 13px; }
-            .card-desc { font-size: 10.5px; }
+            .card-vertical { padding: 16px; }
+            .card-title { font-size: 15px; }
+            .card-desc { font-size: 12px; }
         }
     </style>
 </head>
 <body>
 
     <div class="wrapper">
-        <!-- Header Nav -->
+        <!-- Header Nav (มีโลโก้แล้วครับ!) -->
         <header>
             <a href="#" class="logo-box">
-                <!-- 🚨 โลโก้ของคุณกลับมาแล้วครับ! -->
                 <img src="NFlowDigital%20LOGO.jpg" alt="NFlowDigital Logo" class="logo-img" onerror="this.onerror=null; this.src='NFlowDigital LOGO.jpg';">
             </a>
             <nav>
                 <a href="#" class="active" id="nav-home">หน้าแรก</a>
                 <a href="#" id="nav-solutions">โซลูชัน</a>
-                <a href="#" id="nav-apps">สถาปัตยกรรมระบบ</a>
+                <a href="#" id="nav-apps">ระบบองค์กร</a>
                 <a href="#" id="nav-stories">ผลงานของเรา</a>
                 <a href="#" id="nav-contact">ติดต่อเรา</a>
             </nav>
             <div class="header-right">
-                <!-- 🚨 ปุ่มเปลี่ยนภาษากลับมาแล้ว! -->
                 <div class="lang-switch">
                     <button class="lang-btn active" onclick="setLanguage('th', event)">TH</button>
                     <button class="lang-btn" onclick="setLanguage('en', event)">EN</button>
@@ -174,26 +170,25 @@
         </header>
 
         <main>
-            <!-- 👈 ฝั่งซ้าย (Left Column): Text + รูป 2 รูป + Perm Bar -->
+            <!-- 👈 ฝั่งซ้าย (Left Column) -->
             <div class="left-col">
                 <div>
-                    <!-- 🚨 พาดหัวใหม่ สไตล์ Enterprise (ไม่มีคำว่า AppSheet แล้ว) -->
                     <h1 class="hero-title" id="hero-title">
-                        สถาปัตยกรรมระบบคลาวด์องค์กร บริหารจัดการธุรกิจแบบ<br>
+                        ยกระดับระบบหลังบ้าน ให้เป็นระบบอัตโนมัติด้วย<br>
                         <span class="brand-text"><span class="brand-nflow">NFlow</span><span class="brand-digital">Digital</span></span>
                     </h1>
                     <p class="hero-desc" id="hero-desc">
-                        ยกระดับระบบหลังบ้านด้วยการผสาน Cloudflare Edge Network, การจัดการคิวเรียลไทม์ และฐานข้อมูลคลาวด์ ปลอดภัยและเสถียรที่สุดสำหรับองค์กรยุคใหม่
+                        สร้างสถาปัตยกรรมระบบองค์กรยุคใหม่ เชื่อมโยงเวิร์กโฟลว์ หน้าเว็บพอร์ทัล และฐานข้อมูลคลาวด์ ปลอดภัยและเสถียรสูงสุด
                     </p>
                     
                     <div class="value-badges">
-                        <div class="v-badge"><i class="fa-solid fa-cloud"></i> <span id="vb-1">Cloudflare Security</span></div>
-                        <div class="v-badge"><i class="fa-solid fa-bolt"></i> <span id="vb-2">ทำงานไวขึ้น 10 เท่า</span></div>
-                        <div class="v-badge"><i class="fa-solid fa-database"></i> <span id="vb-3">ข้อมูลไม่สูญหาย 100%</span></div>
+                        <div class="v-badge"><i class="fa-solid fa-bolt"></i> <span id="vb-1">ทำงานไวขึ้น 10 เท่า</span></div>
+                        <div class="v-badge"><i class="fa-solid fa-shield-halved"></i> <span id="vb-2">กำหนดสิทธิ์ความปลอดภัยรัดกุม</span></div>
+                        <div class="v-badge"><i class="fa-solid fa-qrcode"></i> <span id="vb-3">รองรับการสแกนผ่านมือถือ</span></div>
                     </div>
                 </div>
 
-                <!-- 🚨 รูปที่ 1 กลับมาแล้ว: Cyber Wave Box -->
+                <!-- รูปที่ 1: Cyber Wave Box -->
                 <div class="cyber-wave-box">
                     <svg width="100%" height="100%" viewBox="0 0 500 200" fill="none" preserveAspectRatio="none">
                         <path d="M0 100 Q 120 20, 250 100 T 500 100" stroke="#00f2fe" stroke-width="2.5" opacity="0.85" filter="drop-shadow(0 0 8px #00f2fe)"/>
@@ -208,13 +203,13 @@
                     </svg>
                 </div>
 
-                <!-- 🚨 รูปที่ 2 กลับมาแล้ว: AppSheet Demo Panel (แต่เราเรียกว่า Business Logic Engine แทน) -->
+                <!-- รูปที่ 2: Demo Panel (White-Label ไม่บอกชื่อแอปใดๆ) -->
                 <div>
-                    <div class="section-tag" id="lbl-demo">Business Logic Engine (ตัวอย่างระบบทำงานจริง)</div>
+                    <div class="section-tag" id="lbl-demo">Enterprise Architecture (ตัวอย่างระบบทำงานจริง)</div>
                     <div class="demo-panel">
                         <div class="appsheet-ui">
                             <div class="app-nav">
-                                <div style="color:#00f2fe; font-weight:700;"><i class="fa-solid fa-bolt"></i> Internal Processing System</div>
+                                <div style="color:#00f2fe; font-weight:700;"><i class="fa-solid fa-bolt"></i> Business Logic System</div>
                                 <div style="display:flex; gap:10px;"><i class="fa-solid fa-qrcode"></i><i class="fa-regular fa-bell"></i><i class="fa-solid fa-circle-user" style="color:#00f2fe;"></i></div>
                             </div>
                             <div class="app-body">
@@ -226,7 +221,7 @@
                                 </div>
                                 <div class="app-charts">
                                     <div class="chart-box">
-                                        <div class="chart-head" id="ac-1">ปริมาณทราฟฟิก (Edge)</div>
+                                        <div class="chart-head" id="ac-1">ทราฟฟิกพอร์ทัล</div>
                                         <div class="chart-bars">
                                             <svg width="100%" height="100%" viewBox="0 0 60 30" preserveAspectRatio="none">
                                                 <path d="M0 25 Q 15 5, 30 18 T 60 5 L 60 30 L 0 30 Z" fill="rgba(0,242,254,0.3)"/>
@@ -235,7 +230,7 @@
                                         </div>
                                     </div>
                                     <div class="chart-box">
-                                        <div class="chart-head" id="ac-2">สถานะการประมวลผล</div>
+                                        <div class="chart-head" id="ac-2">สถานะการอนุมัติ</div>
                                         <div class="chart-bars">
                                             <div style="width:25%; height:60%; background:#10b981;"></div>
                                             <div style="width:25%; height:90%; background:#00f2fe;"></div>
@@ -257,8 +252,8 @@
                         </div>
 
                         <div class="acc-footer">
-                            <h4 id="acc-title">พร้อมสร้างสถาปัตยกรรมระบบองค์กรของคุณแล้วหรือยัง?</h4>
-                            <button class="btn-expert" id="btn-talk">ปรึกษาวิศวกรระบบฟรี</button>
+                            <h4 id="acc-title">พร้อมยกระดับระบบงานหลังบ้านของคุณแล้วหรือยัง?</h4>
+                            <button class="btn-expert" id="btn-talk">ปรึกษาทีมงานผู้เชี่ยวชาญฟรี</button>
                         </div>
                     </div>
                 </div>
@@ -274,51 +269,51 @@
                 </div>
             </div>
 
-            <!-- 👉 ฝั่งขวา (Right Column): 3 เสาหลักของสถาปัตยกรรม Enterprise -->
+            <!-- 👉 ฝั่งขวา (Right Column): 3 โซลูชัน 100% White-Label ของ NFlowDigital -->
             <div class="right-col">
-                <div class="section-tag" id="lbl-intel">Enterprise Architecture Pillars</div>
+                <div class="section-tag" id="lbl-intel">บริการและโซลูชันของเรา</div>
                 
                 <div class="cards-stack">
-                    <!-- Pillar 1: Cloudflare Edge -->
+                    <!-- Solution 1 -->
                     <div class="card-vertical">
                         <div class="card-icon-wrapper">
-                            <svg viewBox="0 0 40 40" width="42" height="42" style="filter:drop-shadow(0 0 8px #f6821f);">
-                                <rect x="2" y="6" width="28" height="18" rx="3" fill="none" stroke="#f6821f" stroke-width="2"/>
-                                <path d="M 8 28 L 22 14 L 28 20" fill="none" stroke="#f6821f" stroke-width="3"/>
+                            <svg viewBox="0 0 40 40" width="48" height="48" style="filter:drop-shadow(0 0 8px rgba(0,242,254,0.6));">
+                                <rect x="2" y="6" width="28" height="18" rx="3" fill="none" stroke="#00f2fe" stroke-width="2"/>
+                                <path d="M 8 28 L 22 14 L 28 20" fill="none" stroke="#00f2fe" stroke-width="3"/>
                             </svg>
                         </div>
                         <div>
-                            <div class="card-title" id="c1-t">Cloudflare Edge Network</div>
-                            <div class="card-desc" id="c1-d">สถาปัตยกรรมหน้าบ้าน (Frontend) พร้อมระบบความปลอดภัย Zero Trust สร้าง Custom Web Portal ที่เสถียรและรวดเร็วระดับโลก</div>
+                            <div class="card-title" id="c1-t">Enterprise Web Portals</div>
+                            <div class="card-desc" id="c1-d">ระบบหน้าเว็บและพอร์ทัลองค์กรความเร็วสูง พร้อมระบบรักษาความปลอดภัย ป้องกันข้อมูลรั่วไหล</div>
                         </div>
                     </div>
 
-                    <!-- Pillar 2: AppSheet & Automation Engine -->
+                    <!-- Solution 2 -->
                     <div class="card-vertical">
                         <div class="card-icon-wrapper">
-                            <svg viewBox="0 0 40 40" width="42" height="42" style="filter:drop-shadow(0 0 8px rgba(0,242,254,0.6));">
-                                <rect x="2" y="2" width="26" height="18" rx="4" fill="rgba(0,242,254,0.2)" stroke="#00f2fe" stroke-width="2"/>
-                                <path d="M 6 14 L 12 8 L 18 12 L 26 6" fill="none" stroke="#00f2fe" stroke-width="2.5"/>
+                            <svg viewBox="0 0 40 40" width="48" height="48" style="filter:drop-shadow(0 0 8px rgba(16,185,129,0.6));">
+                                <rect x="2" y="2" width="26" height="18" rx="4" fill="rgba(16,185,129,0.2)" stroke="#10b981" stroke-width="2"/>
+                                <path d="M 6 14 L 12 8 L 18 12 L 26 6" fill="none" stroke="#10b981" stroke-width="2.5"/>
                                 <circle cx="28" cy="24" r="7" fill="none" stroke="#a855f7" stroke-width="3"/>
                             </svg>
                         </div>
                         <div>
-                            <div class="card-title" id="c2-t">Business & Automation Engine</div>
-                            <div class="card-desc" id="c2-d">ขุมพลังการประมวลผลด้วยเทคโนโลยี Low-Code (AppSheet & Apps Script) เพื่อจัดการคิว สร้างระบบสแกน QR และเชื่อมต่อ API</div>
+                            <div class="card-title" id="c2-t">Smart Workflow & Queue Engine</div>
+                            <div class="card-desc" id="c2-d">ระบบบริหารจัดการกระบวนการทำงาน คิวอัจฉริยะ และการอนุมัติงานอัตโนมัติ 100%</div>
                         </div>
                     </div>
 
-                    <!-- Pillar 3: Google Workspace DB -->
+                    <!-- Solution 3 -->
                     <div class="card-vertical">
                         <div class="card-icon-wrapper">
-                            <svg viewBox="0 0 40 40" width="42" height="42" style="filter:drop-shadow(0 0 8px #0f9d58);">
-                                <circle cx="18" cy="18" r="14" fill="none" stroke="#0f9d58" stroke-width="2"/>
-                                <polygon points="18,8 22,22 18,19 14,22" fill="#10b981"/>
+                            <svg viewBox="0 0 40 40" width="48" height="48" style="filter:drop-shadow(0 0 8px #a855f7);">
+                                <circle cx="18" cy="18" r="14" fill="none" stroke="#a855f7" stroke-width="2"/>
+                                <polygon points="18,8 22,22 18,19 14,22" fill="#00f2fe"/>
                             </svg>
                         </div>
                         <div>
-                            <div class="card-title" id="c3-t">Enterprise Cloud Database</div>
-                            <div class="card-desc" id="c3-d">จัดเก็บข้อมูลหลังบ้านอย่างปลอดภัยด้วย Google Workspace (Cloud Spreadsheets) เพื่อให้คุณเป็นเจ้าของข้อมูล (Data Ownership) 100%</div>
+                            <div class="card-title" id="c3-t">Secure Cloud Vault & Analytics</div>
+                            <div class="card-desc" id="c3-d">ระบบฐานข้อมูลคลาวด์ความปลอดภัยสูง พร้อมแดชบอร์ดวิเคราะห์ผล โดยองค์กรเป็นเจ้าของข้อมูล 100%</div>
                         </div>
                     </div>
                 </div>
@@ -331,59 +326,59 @@
         </footer>
     </div>
 
-    <!-- 🚨 โค้ดแปลภาษา 3 ภาษา กลับมาแล้วครับ พร้อมตรวจสอบความถูกต้องของภาษาญี่ปุ่น -->
+    <!-- สคริปต์ 3 ภาษา: White-Label 100% ตรงตามตารางที่อนุมัติ -->
     <script>
         const translations = {
             th: {
-                "nav-home": "หน้าแรก", "nav-solutions": "โซลูชัน", "nav-apps": "สถาปัตยกรรมระบบ", "nav-stories": "ผลงานของเรา", "nav-contact": "ติดต่อเรา",
+                "nav-home": "หน้าแรก", "nav-solutions": "โซลูชัน", "nav-apps": "ระบบองค์กร", "nav-stories": "ผลงานของเรา", "nav-contact": "ติดต่อเรา",
                 "btn-build": "เริ่มสร้างระบบ",
-                "hero-title": 'สถาปัตยกรรมระบบคลาวด์องค์กร บริหารจัดการธุรกิจแบบ<br><span class="brand-text"><span class="brand-nflow">NFlow</span><span class="brand-digital">Digital</span></span>',
-                "hero-desc": "ยกระดับระบบหลังบ้านด้วยการผสาน Cloudflare Edge Network, การจัดการคิวเรียลไทม์ และฐานข้อมูลคลาวด์ ปลอดภัยและเสถียรที่สุดสำหรับองค์กรยุคใหม่",
-                "vb-1": "Cloudflare Security", "vb-2": "ทำงานไวขึ้น 10 เท่า", "vb-3": "ข้อมูลไม่สูญหาย 100%",
-                "lbl-intel": "Enterprise Architecture Pillars",
-                "c1-t": "Cloudflare Edge Network", "c1-d": "สถาปัตยกรรมหน้าบ้าน (Frontend) พร้อมระบบความปลอดภัย Zero Trust สร้าง Custom Web Portal ที่เสถียรและรวดเร็วระดับโลก",
-                "c2-t": "Business & Automation Engine", "c2-d": "ขุมพลังการประมวลผลด้วยเทคโนโลยี Low-Code (AppSheet & Apps Script) เพื่อจัดการคิว สร้างระบบสแกน QR และเชื่อมต่อ API",
-                "c3-t": "Enterprise Cloud Database", "c3-d": "จัดเก็บข้อมูลหลังบ้านอย่างปลอดภัยด้วย Google Workspace (Cloud Spreadsheets) เพื่อให้คุณเป็นเจ้าของข้อมูล (Data Ownership) 100%",
+                "hero-title": 'ยกระดับระบบหลังบ้าน ให้เป็นระบบอัตโนมัติด้วย<br><span class="brand-text"><span class="brand-nflow">NFlow</span><span class="brand-digital">Digital</span></span>',
+                "hero-desc": "สร้างสถาปัตยกรรมระบบองค์กรยุคใหม่ เชื่อมโยงเวิร์กโฟลว์ หน้าเว็บพอร์ทัล และฐานข้อมูลคลาวด์ ปลอดภัยและเสถียรสูงสุด",
+                "vb-1": "ทำงานไวขึ้น 10 เท่า", "vb-2": "กำหนดสิทธิ์ความปลอดภัยรัดกุม", "vb-3": "รองรับการสแกนผ่านมือถือ",
+                "lbl-intel": "บริการและโซลูชันของเรา",
+                "c1-t": "Enterprise Web Portals", "c1-d": "ระบบหน้าเว็บและพอร์ทัลองค์กรความเร็วสูง พร้อมระบบรักษาความปลอดภัย ป้องกันข้อมูลรั่วไหล",
+                "c2-t": "Smart Workflow & Queue Engine", "c2-d": "ระบบบริหารจัดการกระบวนการทำงาน คิวอัจฉริยะ และการอนุมัติงานอัตโนมัติ 100%",
+                "c3-t": "Secure Cloud Vault & Analytics", "c3-d": "ระบบฐานข้อมูลคลาวด์ความปลอดภัยสูง พร้อมแดชบอร์ดวิเคราะห์ผล โดยองค์กรเป็นเจ้าของข้อมูล 100%",
                 "perm-text": "ควบคุมสิทธิ์และตรวจสอบความปลอดภัยระบบด้วยมาตรฐาน Identity-Aware Access",
-                "lbl-demo": "Business Logic Engine (ตัวอย่างระบบทำงานจริง)",
+                "lbl-demo": "Enterprise Architecture (ตัวอย่างระบบทำงานจริง)",
                 "am-1": "ฐานข้อมูล", "am-2": "เวิร์กโฟลว์", "am-3": "รายงาน", "am-4": "ตั้งค่า",
-                "ac-1": "ปริมาณทราฟฟิก (Edge)", "ac-2": "สถานะการประมวลผล", "ac-3": "ประสิทธิภาพเซิร์ฟเวอร์",
-                "acc-title": "พร้อมสร้างสถาปัตยกรรมระบบองค์กรของคุณแล้วหรือยัง?",
-                "btn-talk": "ปรึกษาวิศวกรระบบฟรี",
+                "ac-1": "ทราฟฟิกพอร์ทัล", "ac-2": "สถานะการอนุมัติ", "ac-3": "ประสิทธิภาพเซิร์ฟเวอร์",
+                "acc-title": "พร้อมยกระดับระบบงานหลังบ้านของคุณแล้วหรือยัง?",
+                "btn-talk": "ปรึกษาทีมงานผู้เชี่ยวชาญฟรี",
                 "copyright-text": '© 2026 <span>NFlowdigital</span>. สงวนลิขสิทธิ์ทุกประการ'
             },
             en: {
-                "nav-home": "HOME", "nav-solutions": "SOLUTIONS", "nav-apps": "ARCHITECTURE", "nav-stories": "SUCCESS STORIES", "nav-contact": "CONTACT",
+                "nav-home": "HOME", "nav-solutions": "SOLUTIONS", "nav-apps": "SYSTEMS", "nav-stories": "SUCCESS STORIES", "nav-contact": "CONTACT",
                 "btn-build": "START BUILDING",
-                "hero-title": 'Enterprise Cloud Architecture. Build Business Systems for the Agent Era.<br><span class="brand-text"><span class="brand-nflow">NFlow</span><span class="brand-digital">Digital</span></span>',
-                "hero-desc": "Deploy secure, automated, and scalable backend operations. We integrate Cloudflare Edge, AppSheet logic, and Cloud Database into a single enterprise ecosystem.",
-                "vb-1": "Cloudflare Security", "vb-2": "10x Faster Workflows", "vb-3": "100% Zero Data Loss",
-                "lbl-intel": "Enterprise Architecture Pillars",
-                "c1-t": "Cloudflare Edge Network", "c1-d": "Frontend architecture powered by Zero Trust Security. Build high-speed, stable, and custom Web Portals delivered at the global edge.",
-                "c2-t": "Business & Automation Engine", "c2-d": "Processing core utilizing Low-Code technologies (AppSheet & Apps Script) for queue management, QR scanning systems, and API integrations.",
-                "c3-t": "Enterprise Cloud Database", "c3-d": "Secure backend data storage using Google Workspace (Cloud Spreadsheets) ensuring 100% Data Ownership and native audit logs.",
+                "hero-title": 'Automate Your Business Operations with<br><span class="brand-text"><span class="brand-nflow">NFlow</span><span class="brand-digital">Digital</span></span>',
+                "hero-desc": "Deploy secure, automated, and scalable backend enterprise systems with custom web portals and cloud architecture.",
+                "vb-1": "10x Faster Workflows", "vb-2": "Enterprise Data Security", "vb-3": "Mobile & Scanner Ready",
+                "lbl-intel": "OUR CAPABILITIES & SERVICES",
+                "c1-t": "Enterprise Web Portals", "c1-d": "High-performance web portals built with enterprise-grade security and custom workflows.",
+                "c2-t": "Smart Workflow & Queue Engine", "c2-d": "Intelligent queue management, automated approvals, and real-time processing core.",
+                "c3-t": "Secure Cloud Vault & Analytics", "c3-d": "Encrypted cloud data storage and real-time analytics with 100% data ownership.",
                 "perm-text": "Govern system security and user permissions with Identity-Aware Access standards",
-                "lbl-demo": "Business Logic Engine (System Live)",
+                "lbl-demo": "Enterprise Architecture (Live System Demo)",
                 "am-1": "Database", "am-2": "Workflows", "am-3": "Reports", "am-4": "Settings",
-                "ac-1": "Edge Traffic", "ac-2": "Processing Status", "ac-3": "Server Performance",
-                "acc-title": "READY TO ARCHITECT YOUR ENTERPRISE SYSTEM?",
-                "btn-talk": "TALK TO AN ENGINEER",
+                "ac-1": "Portal Traffic", "ac-2": "Approval Status", "ac-3": "Server Performance",
+                "acc-title": "READY TO ACCELERATE YOUR WORKFLOW?",
+                "btn-talk": "TALK TO AN EXPERT FREE",
                 "copyright-text": '© 2026 <span>NFlowdigital</span>. All Rights Reserved.'
             },
             ja: {
                 "nav-home": "ホーム", "nav-solutions": "ソリューション", "nav-apps": "システム構成", "nav-stories": "導入事例", "nav-contact": "お問い合わせ",
                 "btn-build": "システム構築",
-                "hero-title": '次世代エージェント向け、統合型エンタープライズ・クラウドアーキテクチャ<br><span class="brand-text"><span class="brand-nflow">NFlow</span><span class="brand-digital">Digital</span></span>',
-                "hero-desc": "Cloudflare Edgeネットワーク、リアルタイム処理エンジン、クラウドデータベースを統合し、安全でスケーラブルなバックエンド基盤を構築します。",
-                "vb-1": "Cloudflare セキュリティ", "vb-2": "処理速度10倍向上", "vb-3": "データ損失防止 100%",
-                "lbl-intel": "エンタープライズ構成の3本柱",
-                "c1-t": "Cloudflare Edge ネットワーク", "c1-d": "Zero Trustセキュリティを備えたフロントエンド基盤。グローバルエッジで高速かつ安定したカスタムWebポータルを提供します。",
-                "c2-t": "ビジネス & 自動化エンジン", "c2-d": "ローコード技術（AppSheet / Apps Script）を活用した処理コア。キュー管理、QRスキャン、API連携をシームレスに実行します。",
-                "c3-t": "エンタープライズ・クラウドDB", "c3-d": "Google Workspace（クラウドスプレッドシート）を利用した安全なデータ保存。100%のデータオーナーシップを保証します。",
-                "perm-text": "Identity-Aware Access（ID認識型アクセス）による厳格な権限とセキュリティ管理",
-                "lbl-demo": "ビジネスロジックエンジン（稼働状況）",
+                "hero-title": '業務プロセスをスマートに自動化する<br><span class="brand-text"><span class="brand-nflow">NFlow</span><span class="brand-digital">Digital</span></span>',
+                "hero-desc": "安全でスケーラブルなバックエンドシステムを構築。Webポータルとクラウド基盤を統合します。",
+                "vb-1": "処理速度10倍向上", "vb-2": "厳格なアクセス権限管理", "vb-3": "モバイル・スキャン対応",
+                "lbl-intel": "サービス・ソリューション",
+                "c1-t": "エンタープライズ Webポータル", "c1-d": "高度なセキュリティを備えた高速Webポータル。カスタム業務フローに対応。",
+                "c2-t": "スマートワークフロー & キューエンジン", "c2-d": "リアルタイムのキュー管理と承認プロセスの完全自動化を実現。",
+                "c3-t": "クラウドデータストレージ & 分析", "c3-d": "暗号化されたクラウドDBと分析ダッシュボード。100%のデータ所有権を保証。",
+                "perm-text": "Identity-Aware Accessによる厳格な権限とセキュリティ管理",
+                "lbl-demo": "エンタープライズ・アーキテクチャ（デモ稼働中）",
                 "am-1": "データベース", "am-2": "ワークフロー", "am-3": "レポート", "am-4": "設定",
-                "ac-1": "エッジトラフィック", "ac-2": "処理ステータス", "ac-3": "サーバーパフォーマンス",
+                "ac-1": "ポータルトラフィック", "ac-2": "承認ステータス", "ac-3": "サーバーパフォーマンス",
                 "acc-title": "次世代システムを構築する準備はできましたか？",
                 "btn-talk": "エンジニアに無料相談",
                 "copyright-text": '© 2026 <span>NFlowdigital</span>. All Rights Reserved.'
