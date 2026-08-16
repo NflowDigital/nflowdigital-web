@@ -3,354 +3,300 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NFlowdigital | Digital Automation & Solutions</title>
+    <title>NFlow Digital | Digital Automation & Solutions</title>
     <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
+        /* ================= Reset & Base ================= */
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Prompt', sans-serif; }
         
-        /* Strict Single Viewport Fit - No Vertical Scroll */
-        html, body { width: 100vw; height: 100vh; overflow: hidden; background-color: #050811; color: #ffffff; }
+        body { 
+            background-color: #020617; /* Dark slate */
+            color: #f8fafc; 
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
 
-        /* Background Ambient Glows */
-        body::before { content: ''; position: absolute; top: -80px; right: -50px; width: 550px; height: 550px; background: radial-gradient(circle, rgba(0, 242, 254, 0.14) 0%, rgba(5, 8, 17, 0) 70%); pointer-events: none; }
-        body::after { content: ''; position: absolute; bottom: -80px; left: -50px; width: 550px; height: 550px; background: radial-gradient(circle, rgba(16, 185, 129, 0.12) 0%, rgba(5, 8, 17, 0) 70%); pointer-events: none; }
+        /* 💡 Ambient Light Orbs (แสงพื้นหลังที่นุ่มนวล ไม่แยงตา) */
+        .ambient-glow-1 { position: absolute; top: -10%; left: -10%; width: 50vw; height: 50vw; background: #00f2fe; border-radius: 50%; filter: blur(150px); opacity: 0.1; z-index: 0; pointer-events: none; }
+        .ambient-glow-2 { position: absolute; top: 20%; right: -10%; width: 40vw; height: 40vw; background: #10b981; border-radius: 50%; filter: blur(150px); opacity: 0.08; z-index: 0; pointer-events: none; }
 
-        /* Main Container */
-        .app-frame { height: 100vh; max-width: 1240px; margin: 0 auto; padding: 12px 20px; display: flex; flex-direction: column; justify-content: space-between; position: relative; z-index: 1; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
 
-        /* Header Navigation */
-        header { display: flex; justify-content: space-between; align-items: center; height: 44px; }
-        .logo-box { display: flex; align-items: center; text-decoration: none; }
-        .logo-img { height: 38px; width: auto; object-fit: contain; mix-blend-mode: screen; filter: drop-shadow(0 0 10px rgba(0, 242, 254, 0.6)); }
+        /* ================= Header ================= */
+        header { 
+            display: flex; justify-content: space-between; align-items: center; 
+            padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .logo-img { height: 48px; width: auto; object-fit: contain; mix-blend-mode: screen; }
 
-        nav { display: flex; align-items: center; gap: 20px; }
-        nav a { color: #8a99ad; text-decoration: none; font-size: 11px; font-weight: 600; letter-spacing: 0.5px; transition: 0.3s; }
-        nav a.active, nav a:hover { color: #00f2fe; text-shadow: 0 0 10px rgba(0, 242, 254, 0.8); border-bottom: 2px solid #00f2fe; padding-bottom: 2px; }
+        nav { display: flex; gap: 32px; }
+        nav a { color: #94a3b8; text-decoration: none; font-size: 13px; font-weight: 500; letter-spacing: 0.5px; transition: 0.3s; }
+        nav a:hover, nav a.active { color: #00f2fe; }
 
-        .header-actions { display: flex; align-items: center; gap: 12px; }
-        .lang-switch { display: flex; gap: 2px; background: rgba(255,255,255,0.05); padding: 2px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.1); }
-        .lang-btn { background: none; border: none; color: #64748b; padding: 2px 8px; border-radius: 10px; cursor: pointer; font-size: 10px; font-weight: 700; transition: 0.3s; }
-        .lang-btn.active { background: #10b981; color: #fff; box-shadow: 0 0 10px rgba(16, 185, 129, 0.6); }
+        .header-actions { display: flex; align-items: center; gap: 20px; }
+        .lang-switch { display: flex; gap: 4px; background: rgba(255,255,255,0.03); padding: 4px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.05); }
+        .lang-btn { background: none; border: none; color: #64748b; padding: 4px 10px; border-radius: 8px; cursor: pointer; font-size: 11px; font-weight: 700; transition: 0.3s; }
+        .lang-btn.active { background: rgba(16, 185, 129, 0.2); color: #10b981; }
 
-        .btn-build { background: linear-gradient(135deg, #10b981, #00f2fe); color: #050811; padding: 6px 16px; border-radius: 18px; font-weight: 700; font-size: 11px; text-decoration: none; box-shadow: 0 0 16px rgba(0, 242, 254, 0.4); transition: 0.3s; }
-        .btn-build:hover { box-shadow: 0 0 22px rgba(0, 242, 254, 0.8); transform: translateY(-1px); }
+        .btn-primary { 
+            background: linear-gradient(to right, #10b981, #00f2fe); 
+            color: #020617; padding: 10px 24px; border-radius: 8px; 
+            font-weight: 700; font-size: 13px; text-decoration: none; 
+            transition: 0.3s; box-shadow: 0 4px 14px rgba(0, 242, 254, 0.2);
+        }
+        .btn-primary:hover { box-shadow: 0 6px 20px rgba(0, 242, 254, 0.4); transform: translateY(-2px); }
 
-        /* Main View Sections */
-        main { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; padding: 4px 0; }
+        /* ================= Hero Section (พื้นที่จัดวางใหม่ให้โล่ง สบายตา) ================= */
+        .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; padding: 80px 0; align-items: center; }
+        
+        .hero-text h1 { font-size: 48px; font-weight: 700; line-height: 1.15; margin-bottom: 20px; }
+        .hero-text h1 span { background: linear-gradient(to right, #10b981, #00f2fe); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero-text p { font-size: 16px; color: #94a3b8; margin-bottom: 32px; max-width: 90%; }
+        
+        .hero-badges { display: flex; gap: 16px; margin-bottom: 32px; }
+        .badge { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #cbd5e1; background: rgba(255,255,255,0.03); padding: 8px 16px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.05); }
+        .badge i { color: #10b981; }
 
-        /* Top Section Grid */
-        .hero-top { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 24px; align-items: center; }
-        .hero-title { font-size: 30px; font-weight: 700; line-height: 1.2; margin-bottom: 6px; }
-        .hero-title span { color: #10b981; text-shadow: 0 0 16px rgba(16, 185, 129, 0.8), 0 0 30px rgba(0, 242, 254, 0.4); display: inline-block; }
-        .hero-desc { color: #94a3b8; font-size: 12.5px; line-height: 1.45; max-width: 480px; }
+        /* 💻 CSS-Native UI Mockup (ความเจ๋งของ CSS ล้วนๆ ไม่พึ่งรูปภาพ) */
+        .hero-visual { position: relative; width: 100%; aspect-ratio: 4/3; }
+        
+        .mockup-main { 
+            position: absolute; top: 10%; right: 5%; width: 85%; height: 80%;
+            background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.1); border-radius: 12px;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+            display: flex; flex-direction: column; overflow: hidden;
+        }
+        .mockup-header { height: 40px; border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; align-items: center; padding: 0 16px; gap: 8px; }
+        .mockup-dot { width: 8px; height: 8px; border-radius: 50%; background: #334155; }
+        .mockup-dot.red { background: #ef4444; }
+        .mockup-dot.yellow { background: #eab308; }
+        .mockup-dot.green { background: #10b981; }
+        
+        .mockup-body { display: flex; flex: 1; padding: 16px; gap: 16px; }
+        .mockup-sidebar { width: 60px; display: flex; flex-direction: column; gap: 12px; }
+        .mockup-line { height: 8px; background: rgba(255,255,255,0.05); border-radius: 4px; }
+        .mockup-line.active { background: #00f2fe; opacity: 0.5; width: 80%; }
 
-        /* 3D Cyber Wave Mesh Graphic (Top Right) */
-        .cyber-wave-box { width: 100%; height: 160px; background: rgba(15, 23, 42, 0.5); border: 1px solid rgba(0, 242, 254, 0.35); border-radius: 14px; box-shadow: inset 0 0 25px rgba(0, 242, 254, 0.1), 0 0 20px rgba(0, 242, 254, 0.12); backdrop-filter: blur(10px); position: relative; overflow: hidden; }
-        .cyber-svg { width: 100%; height: 100%; }
+        .mockup-content { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .mockup-card { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.03); border-radius: 8px; padding: 12px; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; }
+        .mockup-chart-bar { background: linear-gradient(to top, rgba(16,185,129,0.5), rgba(0,242,254,0.8)); border-radius: 2px; }
 
-        /* Bottom Section Grid */
-        .hero-bottom { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 24px; align-items: start; }
-        .section-tag { font-size: 10px; font-weight: 700; color: #10b981; letter-spacing: 1.2px; margin-bottom: 6px; text-transform: uppercase; text-shadow: 0 0 8px rgba(16, 185, 129, 0.5); }
+        /* Floating Elements */
+        .float-card-1 { 
+            position: absolute; bottom: 5%; left: 0; 
+            background: rgba(255,255,255,0.05); backdrop-filter: blur(16px);
+            border: 1px solid rgba(255,255,255,0.1); border-radius: 12px;
+            padding: 16px; display: flex; align-items: center; gap: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3); animation: float 6s ease-in-out infinite;
+        }
+        .float-card-2 { 
+            position: absolute; top: 15%; left: -5%; 
+            background: rgba(255,255,255,0.05); backdrop-filter: blur(16px);
+            border: 1px solid rgba(255,255,255,0.1); border-radius: 12px;
+            padding: 12px 16px; display: flex; align-items: center; gap: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3); animation: float 5s ease-in-out infinite alternate;
+        }
+        .icon-box { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+        .icon-box.green { background: rgba(16,185,129,0.2); color: #10b981; }
+        .icon-box.blue { background: rgba(0,242,254,0.2); color: #00f2fe; }
 
-        /* 3 Cards Horizontal Layout */
-        .cards-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 8px; }
-        .glass-card-neon { 
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(15, 23, 42, 0.7) 100%); 
-            border: 1px solid rgba(0, 242, 254, 0.35); 
-            backdrop-filter: blur(14px); 
-            border-radius: 14px; 
-            padding: 12px 10px; 
-            box-shadow: 0 8px 20px rgba(0,0,0,0.5), inset 0 0 10px rgba(0, 242, 254, 0.08); 
-            position: relative; 
+        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0px); } }
+
+        /* ================= Services Section ================= */
+        .services { padding: 40px 0 80px; }
+        .section-title { font-size: 12px; font-weight: 700; color: #10b981; letter-spacing: 2px; margin-bottom: 32px; text-transform: uppercase; }
+
+        .cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .service-card { 
+            background: rgba(15, 23, 42, 0.4); 
+            border: 1px solid rgba(255, 255, 255, 0.05); 
+            border-radius: 16px; padding: 32px 24px; 
             transition: 0.3s;
         }
-        .glass-card-neon::before { content: ''; position: absolute; top: -1px; left: -1px; width: 10px; height: 10px; border-top: 2px solid #00f2fe; border-left: 2px solid #00f2fe; border-top-left-radius: 14px; box-shadow: -2px -2px 6px #00f2fe; }
-        .glass-card-neon::after { content: ''; position: absolute; bottom: -1px; right: -1px; width: 10px; height: 10px; border-bottom: 2px solid #00f2fe; border-right: 2px solid #00f2fe; border-bottom-right-radius: 14px; box-shadow: 2px 2px 6px #00f2fe; }
-        .glass-card-neon:hover { border-color: #10b981; box-shadow: 0 0 20px rgba(16, 185, 129, 0.35); transform: translateY(-2px); }
+        .service-card:hover { 
+            background: rgba(15, 23, 42, 0.8); 
+            border-color: rgba(0, 242, 254, 0.3); 
+            transform: translateY(-5px); 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2); 
+        }
+        .card-icon { font-size: 28px; color: #00f2fe; margin-bottom: 20px; }
+        .service-card h3 { font-size: 18px; color: #f8fafc; margin-bottom: 12px; font-weight: 600; }
+        .service-card p { font-size: 14px; color: #94a3b8; line-height: 1.6; }
 
-        .card-icon-glow { width: 30px; height: 30px; margin-bottom: 6px; filter: drop-shadow(0 0 8px rgba(0, 242, 254, 0.8)); }
-        .card-title { font-size: 11px; font-weight: 700; color: #fff; margin-bottom: 4px; line-height: 1.2; }
-        .card-desc { font-size: 8.5px; color: #94a3b8; line-height: 1.3; }
-
-        /* Permission Indicator Bar */
-        .perm-bar { display: flex; align-items: center; gap: 10px; background: rgba(15, 23, 42, 0.45); border: 1px solid rgba(255,255,255,0.08); padding: 5px 12px; border-radius: 18px; width: max-content; }
-        .perm-nodes { display: flex; align-items: center; gap: 5px; }
-        .perm-avatar { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid #a855f7; display: flex; align-items: center; justify-content: center; font-size: 8px; color: #a855f7; }
-        .perm-arrow { color: #64748b; font-size: 8px; }
-        .perm-lock { width: 20px; height: 20px; background: linear-gradient(135deg, #00f2fe, #a855f7); border-radius: 5px; display: flex; align-items: center; justify-content: center; color: #050811; font-size: 9px; box-shadow: 0 0 8px rgba(0,242,254,0.6); }
-        .perm-info { font-size: 8.5px; color: #94a3b8; }
-
-        /* AppSheet Live Demo Dashboard Window */
-        .demo-panel { background: rgba(15, 23, 42, 0.85); border: 1px solid rgba(0, 242, 254, 0.35); border-radius: 14px; padding: 10px; box-shadow: 0 0 25px rgba(0, 242, 254, 0.15); backdrop-filter: blur(12px); }
-        
-        .appsheet-ui-box { background: #080d1a; border-radius: 10px; border: 1px solid rgba(255,255,255,0.08); overflow: hidden; margin-bottom: 8px; }
-        .appsheet-nav { background: #0f172a; padding: 5px 10px; display: flex; justify-content: space-between; align-items: center; font-size: 8.5px; color: #94a3b8; border-bottom: 1px solid rgba(255,255,255,0.05); }
-        .appsheet-layout { display: grid; grid-template-columns: 60px 1fr; height: 85px; }
-        .appsheet-menu { background: rgba(255,255,255,0.02); border-right: 1px solid rgba(255,255,255,0.05); padding: 5px; font-size: 7px; color: #64748b; display: flex; flex-direction: column; gap: 3px; }
-        .menu-item { display: flex; align-items: center; gap: 3px; padding: 2px 3px; border-radius: 3px; }
-        .menu-item.active { background: rgba(0, 242, 254, 0.15); color: #00f2fe; }
-
-        .appsheet-analytics { padding: 6px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; align-items: end; }
-        .chart-card-box { background: rgba(255,255,255,0.03); border-radius: 5px; padding: 5px; height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
-        .chart-title { font-size: 6.5px; color: #64748b; font-weight: 600; }
-        .chart-draw { height: 32px; width: 100%; display: flex; align-items: flex-end; gap: 2px; }
-
-        /* Accelerate Footer Box */
-        .accelerate-footer { background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(0, 242, 254, 0.1)); border: 1px solid rgba(16, 185, 129, 0.4); border-radius: 10px; padding: 8px; text-align: center; }
-        .acc-headline { font-size: 10px; font-weight: 700; color: #fff; margin-bottom: 6px; letter-spacing: 0.8px; text-transform: uppercase; }
-        .btn-expert { background: #10b981; color: #050811; border: none; padding: 6px 16px; border-radius: 14px; font-weight: 700; font-size: 9.5px; cursor: pointer; box-shadow: 0 0 14px rgba(16, 185, 129, 0.6); width: 100%; transition: 0.3s; text-transform: uppercase; }
-        .btn-expert:hover { background: #059669; box-shadow: 0 0 20px rgba(16, 185, 129, 0.8); }
-
-        @media (max-height: 620px) {
-            html, body { height: auto; overflow-y: auto; }
-            .app-frame { height: auto; }
+        /* ================= Responsive ================= */
+        @media (max-width: 968px) {
+            .hero { grid-template-columns: 1fr; gap: 40px; padding: 40px 0; }
+            .hero-text { text-align: center; }
+            .hero-text p { margin: 0 auto 32px; }
+            .hero-badges { justify-content: center; }
+            .cards-grid { grid-template-columns: 1fr; }
+            nav { display: none; }
         }
     </style>
 </head>
 <body>
 
-    <div class="app-frame">
-        <!-- Header Nav (ภาษาไทย Default) -->
-        <header>
-            <a href="#" class="logo-box">
-                <img src="NFlowDigital%20LOGO.jpg" alt="NFlowdigital Logo" class="logo-img" onerror="this.onerror=null; this.src='NFlowDigital LOGO.jpg';">
-            </a>
-            <nav>
-                <a href="#" class="active" id="nav-home">หน้าแรก</a>
-                <a href="#" id="nav-solutions">โซลูชัน</a>
-                <a href="#" id="nav-apps">แอปพลิเคชัน</a>
-                <a href="#" id="nav-stories">ผลงานของเรา</a>
-                <a href="#" id="nav-contact">ติดต่อเรา</a>
-            </nav>
-            <div class="header-right">
-                <div class="lang-switch">
-                    <button class="lang-btn active" onclick="setLanguage('th', event)">TH</button>
-                    <button class="lang-btn" onclick="setLanguage('en', event)">EN</button>
-                    <button class="lang-btn" onclick="setLanguage('ja', event)">JA</button>
-                </div>
-                <a href="#" class="btn-build" id="btn-build">เริ่มสร้างระบบ</a>
+    <div class="ambient-glow-1"></div>
+    <div class="ambient-glow-2"></div>
+
+    <!-- Header -->
+    <header class="container">
+        <a href="#" class="logo-box">
+            <!-- โลโก้จริง -->
+            <img src="NFlowDigital%20LOGO.jpg" alt="NFlow Digital Logo" class="logo-img" onerror="this.onerror=null; this.src='NFlowDigital LOGO.jpg';">
+        </a>
+        <nav>
+            <a href="#" class="active" id="nav-home">หน้าแรก</a>
+            <a href="#" id="nav-solutions">โซลูชัน</a>
+            <a href="#" id="nav-apps">แอปพลิเคชัน</a>
+            <a href="#" id="nav-stories">ผลงาน</a>
+            <a href="#" id="nav-contact">ติดต่อเรา</a>
+        </nav>
+        <div class="header-actions">
+            <div class="lang-switch">
+                <button class="lang-btn active" onclick="setLanguage('th', event)">TH</button>
+                <button class="lang-btn" onclick="setLanguage('en', event)">EN</button>
+                <button class="lang-btn" onclick="setLanguage('ja', event)">JA</button>
             </div>
-        </header>
+            <a href="#" class="btn-primary" id="btn-build">เริ่มสร้างระบบ</a>
+        </div>
+    </header>
 
-        <main>
-            <!-- Hero Top Section -->
-            <div class="hero-top">
-                <div>
-                    <h1 class="hero-title" id="hero-title">
-                        ปลดล็อกศักยภาพธุรกิจคุณด้วย<br>
-                        <span>NFlowdigital</span>
-                    </h1>
-                    <p class="hero-desc" id="hero-desc">
-                        เปลี่ยนงานหลังบ้านให้เป็นระบบอัจฉริยะ<br>
-                        พร้อมสร้างแบรนด์ที่โดดเด่น
-                    </p>
-                </div>
-
-                <!-- 3D Cyber Mesh Wave Graphic (Top Right) -->
-                <div class="cyber-wave-box">
-                    <svg class="cyber-svg" viewBox="0 0 500 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M0 100 Q 120 20, 250 100 T 500 100" stroke="#00f2fe" stroke-width="2.5" opacity="0.85" filter="drop-shadow(0 0 10px #00f2fe)"/>
-                        <path d="M0 130 Q 150 180, 280 80 T 500 120" stroke="#a855f7" stroke-width="2" opacity="0.75" filter="drop-shadow(0 0 10px #a855f7)"/>
-                        <path d="M0 70 Q 100 140, 220 60 T 500 90" stroke="#10b981" stroke-width="1.5" opacity="0.6"/>
-                        
-                        <!-- Flow Nodes & Connection Lines -->
-                        <line x1="180" y1="85" x2="280" y2="80" stroke="#00f2fe" stroke-width="1.5" stroke-dasharray="4"/>
-                        <circle cx="180" cy="85" r="5" fill="#00f2fe" filter="drop-shadow(0 0 8px #00f2fe)"/>
-                        <circle cx="280" cy="80" r="6" fill="#10b981" filter="drop-shadow(0 0 8px #10b981)"/>
-                        <circle cx="380" cy="105" r="5" fill="#a855f7" filter="drop-shadow(0 0 8px #a855f7)"/>
-                        
-                        <!-- Floating Node Cards -->
-                        <rect x="250" y="30" width="55" height="30" rx="8" fill="rgba(15,23,42,0.9)" stroke="#00f2fe" stroke-width="1.2"/>
-                        <circle cx="265" cy="45" r="4" fill="#10b981"/>
-                        <line x1="275" y1="45" x2="295" y2="45" stroke="#ffffff" stroke-width="2" opacity="0.8"/>
-
-                        <rect x="140" y="120" width="24" height="24" rx="5" fill="#0f172a" stroke="#a855f7" stroke-width="1.2"/>
-                        <rect x="360" y="50" width="24" height="24" rx="5" fill="#0f172a" stroke="#00f2fe" stroke-width="1.2"/>
-                    </svg>
-                </div>
+    <!-- Hero Section -->
+    <section class="container hero">
+        <div class="hero-text">
+            <div class="hero-badges">
+                <div class="badge"><i class="fa-solid fa-bolt"></i> <span id="badge-1">ทำงานรวดเร็วขึ้น 10x</span></div>
+                <div class="badge"><i class="fa-solid fa-lock"></i> <span id="badge-2">ปลอดภัยระดับองค์กร</span></div>
             </div>
-
-            <!-- Hero Bottom Section -->
-            <div class="hero-bottom">
-                <!-- Left Column: บริการและศักยภาพของเรา (ภาษาไทย Default) -->
-                <div>
-                    <div class="section-tag" id="lbl-intel">บริการและศักยภาพของเรา</div>
-                    <div class="cards-grid-3">
-                        <div class="glass-card-neon">
-                            <svg class="card-icon-glow" viewBox="0 0 36 36" fill="none">
-                                <rect width="28" height="20" rx="4" fill="url(#ic1)" opacity="0.2"/>
-                                <path d="M4 18 L12 10 L18 14 L28 4" stroke="#00f2fe" stroke-width="2.5" stroke-linecap="round"/>
-                                <circle cx="28" cy="22" r="6" stroke="#a855f7" stroke-width="2"/>
-                            </svg>
-                            <div class="card-title" id="c1-t">ระบบอัตโนมัติ<br>AppSheet</div>
-                            <div class="card-desc" id="c1-d">เปลี่ยนงานเอกสารมือให้เป็นระบบอัตโนมัติรวดเร็ว</div>
-                        </div>
-
-                        <div class="glass-card-neon">
-                            <svg class="card-icon-glow" viewBox="0 0 36 36" fill="none">
-                                <rect width="28" height="18" rx="4" stroke="#00f2fe" stroke-width="2"/>
-                                <path d="M8 26 L22 12 L28 18" stroke="#10b981" stroke-width="2.5" stroke-linecap="round"/>
-                            </svg>
-                            <div class="card-title" id="c2-t">สร้างแบรนด์ดิจิทัล<br>& เว็บไซต์</div>
-                            <div class="card-desc" id="c2-d">ออกแบบเว็บไซต์และภาพลักษณ์องค์กรให้ทันสมัย</div>
-                        </div>
-
-                        <div class="glass-card-neon">
-                            <svg class="card-icon-glow" viewBox="0 0 36 36" fill="none">
-                                <circle cx="18" cy="18" r="14" stroke="#00f2fe" stroke-width="2"/>
-                                <polygon points="18,8 23,23 18,19 13,23" fill="#a855f7"/>
-                            </svg>
-                            <div class="card-title" id="c3-t">ให้คำปรึกษา<br>โครงสร้างระบบ</div>
-                            <div class="card-desc" id="c3-d">วางแผนและปรับปรุงกระบวนการทำงานหลังบ้าน</div>
-                        </div>
-                    </div>
-
-                    <!-- Permission Bar (ภาษาไทย Default) -->
-                    <div class="perm-bar">
-                        <div class="perm-nodes">
-                            <div class="perm-avatar"><i class="fa-regular fa-user"></i></div>
-                            <span class="perm-arrow">&gt;</span>
-                            <div class="perm-avatar"><i class="fa-regular fa-user"></i></div>
-                            <span class="perm-arrow">&gt;</span>
-                            <div class="perm-lock"><i class="fa-solid fa-lock"></i></div>
-                        </div>
-                        <div class="perm-info" id="perm-text">
-                            ระบบกำหนดสิทธิ์การเข้าถึงข้อมูลรัดกุม ปลอดภัยสูงสุด
-                        </div>
-                    </div>
+            <h1 id="hero-title">ปลดล็อกศักยภาพธุรกิจด้วย<br><span>NFlow Digital</span></h1>
+            <p id="hero-desc">เราช่วยเปลี่ยนงานเอกสารที่ซับซ้อนหลังบ้าน ให้เป็นระบบอัตโนมัติอัจฉริยะ พร้อมออกแบบตัวตนดิจิทัลให้แบรนด์ของคุณเติบโตอย่างยั่งยืน</p>
+            <a href="#" class="btn-primary" style="display: inline-block; padding: 14px 32px; font-size: 14px;" id="btn-talk">ปรึกษาผู้เชี่ยวชาญฟรี</a>
+        </div>
+        
+        <!-- 💡 CSS-Native UI Graphic (ทำจากโค้ดล้วน สวย เนียน ไม่ล้นจอ) -->
+        <div class="hero-visual">
+            <div class="mockup-main">
+                <div class="mockup-header">
+                    <div class="mockup-dot red"></div>
+                    <div class="mockup-dot yellow"></div>
+                    <div class="mockup-dot green"></div>
                 </div>
-
-                <!-- Right Column: ตัวอย่างระบบทำงานจริง (ภาษาไทย Default) -->
-                <div>
-                    <div class="section-tag" id="lbl-demo">ตัวอย่างระบบทำงานจริง</div>
-                    <div class="demo-panel">
-                        <div class="appsheet-ui-box">
-                            <div class="appsheet-nav">
-                                <div style="display:flex; align-items:center; gap:5px; color:#00f2fe; font-weight:700;">
-                                    <i class="fa-solid fa-bolt"></i> AppSheet Live System
-                                </div>
-                                <div style="display:flex; align-items:center; gap:6px;">
-                                    <i class="fa-solid fa-magnifying-glass"></i>
-                                    <i class="fa-regular fa-bell"></i>
-                                    <i class="fa-solid fa-circle-user" style="color:#00f2fe;"></i>
-                                </div>
-                            </div>
-                            <div class="appsheet-layout">
-                                <div class="appsheet-menu">
-                                    <div class="menu-item active"><i class="fa-solid fa-database"></i> ข้อมูล</div>
-                                    <div class="menu-item"><i class="fa-solid fa-diagram-project"></i> เวิร์กโฟลว์</div>
-                                    <div class="menu-item"><i class="fa-solid fa-chart-simple"></i> รายงาน</div>
-                                    <div class="menu-item"><i class="fa-solid fa-gear"></i> ตั้งค่า</div>
-                                </div>
-                                <div class="appsheet-analytics">
-                                    <div class="chart-card-box">
-                                        <div class="chart-title">ปริมาณการใช้งาน</div>
-                                        <div class="chart-draw">
-                                            <svg width="100%" height="100%" viewBox="0 0 60 30">
-                                                <path d="M0 25 Q 15 5, 30 18 T 60 5 L 60 30 L 0 30 Z" fill="rgba(0,242,254,0.3)"/>
-                                                <path d="M0 25 Q 15 5, 30 18 T 60 5" stroke="#00f2fe" stroke-width="1.5" fill="none"/>
-                                            </svg>
-                                        </div>
-                                    </div>
-                                    <div class="chart-card-box">
-                                        <div class="chart-title">ธุรกรรมระบบ</div>
-                                        <div class="chart-draw" style="gap:2px;">
-                                            <div style="width:25%; height:60%; background:#10b981; border-radius:1px;"></div>
-                                            <div style="width:25%; height:90%; background:#00f2fe; border-radius:1px;"></div>
-                                            <div style="width:25%; height:45%; background:#10b981; border-radius:1px;"></div>
-                                            <div style="width:25%; height:80%; background:#00f2fe; border-radius:1px;"></div>
-                                        </div>
-                                    </div>
-                                    <div class="chart-card-box">
-                                        <div class="chart-title">ประสิทธิภาพ</div>
-                                        <div class="chart-draw" style="gap:2px;">
-                                            <div style="width:20%; height:30%; background:linear-gradient(to top, #a855f7, #00f2fe);"></div>
-                                            <div style="width:20%; height:50%; background:linear-gradient(to top, #a855f7, #00f2fe);"></div>
-                                            <div style="width:20%; height:75%; background:linear-gradient(to top, #a855f7, #00f2fe);"></div>
-                                            <div style="width:20%; height:100%; background:linear-gradient(to top, #a855f7, #00f2fe);"></div>
-                                        </div>
-                                    </div>
-                                </div>
+                <div class="mockup-body">
+                    <div class="mockup-sidebar">
+                        <div class="mockup-line active"></div>
+                        <div class="mockup-line" style="width: 60%"></div>
+                        <div class="mockup-line" style="width: 40%"></div>
+                        <div class="mockup-line" style="width: 70%"></div>
+                    </div>
+                    <div class="mockup-content">
+                        <div class="mockup-card">
+                            <div style="display:flex; align-items:flex-end; gap:4px; height: 100%;">
+                                <div class="mockup-chart-bar" style="height: 40%; width: 20%;"></div>
+                                <div class="mockup-chart-bar" style="height: 70%; width: 20%;"></div>
+                                <div class="mockup-chart-bar" style="height: 50%; width: 20%;"></div>
+                                <div class="mockup-chart-bar" style="height: 90%; width: 20%;"></div>
                             </div>
                         </div>
-
-                        <div class="accelerate-footer">
-                            <div class="acc-headline" id="acc-title">พร้อมยกระดับธุรกิจของคุณแล้วหรือยัง?</div>
-                            <button class="btn-expert" id="btn-talk">พูดคุยกับผู้เชี่ยวชาญ</button>
+                        <div class="mockup-card">
+                            <div class="mockup-line" style="width: 80%; background:rgba(0,242,254,0.2);"></div>
+                            <div class="mockup-line" style="width: 50%; background:rgba(0,242,254,0.1);"></div>
                         </div>
                     </div>
                 </div>
             </div>
-        </main>
-    </div>
 
-    <!-- SVG Gradient Definitions -->
-    <svg width="0" height="0">
-        <defs>
-            <linearGradient id="ic1" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#00f2fe"/>
-                <stop offset="100%" stop-color="#a855f7"/>
-            </linearGradient>
-        </defs>
-    </svg>
+            <!-- Floating Badges -->
+            <div class="float-card-1">
+                <div class="icon-box green"><i class="fa-solid fa-check"></i></div>
+                <div>
+                    <div style="font-size: 10px; color: #94a3b8;">Workflow Status</div>
+                    <div style="font-size: 14px; font-weight: 700; color: #fff;">Automated</div>
+                </div>
+            </div>
 
-    <!-- Multi-Language Switcher Script -->
+            <div class="float-card-2">
+                <div class="icon-box blue"><i class="fa-solid fa-shield-halved"></i></div>
+                <div style="font-size: 12px; font-weight: 600; color: #fff;">Secured Data</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="container services">
+        <div class="section-title" id="lbl-intel">บริการและศักยภาพของเรา</div>
+        <div class="cards-grid">
+            <div class="service-card">
+                <div class="card-icon"><i class="fa-solid fa-robot"></i></div>
+                <h3 id="c1-t">ระบบอัตโนมัติ AppSheet</h3>
+                <p id="c1-d">เปลี่ยนกระดาษและสเปรดชีตที่ยุ่งยาก ให้เป็นแอปพลิเคชันที่ใช้งานง่าย ลดข้อผิดพลาดและทำงานได้ไวขึ้น</p>
+            </div>
+            <div class="service-card">
+                <div class="card-icon"><i class="fa-solid fa-laptop-code"></i></div>
+                <h3 id="c2-t">บริการสร้างแบรนด์ & เว็บ</h3>
+                <p id="c2-d">ออกแบบหน้าตาเว็บไซต์และสร้างภาพลักษณ์องค์กรให้ทันสมัย น่าเชื่อถือ เพื่อดึงดูดลูกค้าในยุคดิจิทัล</p>
+            </div>
+            <div class="service-card">
+                <div class="card-icon"><i class="fa-solid fa-sitemap"></i></div>
+                <h3 id="c3-t">ให้คำปรึกษาระบบงาน</h3>
+                <p id="c3-d">ช่วยวิเคราะห์และวางโครงสร้างการทำงานหลังบ้าน เพื่อปรับปรุงประสิทธิภาพให้องค์กรเติบโตอย่างเป็นระบบ</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Language Script -->
     <script>
         const translations = {
             th: {
-                "nav-home": "หน้าแรก", "nav-solutions": "โซลูชัน", "nav-apps": "แอปพลิเคชัน", "nav-stories": "ผลงานของเรา", "nav-contact": "ติดต่อเรา",
+                "nav-home": "หน้าแรก", "nav-solutions": "โซลูชัน", "nav-apps": "แอปพลิเคชัน", "nav-stories": "ผลงาน", "nav-contact": "ติดต่อเรา",
                 "btn-build": "เริ่มสร้างระบบ",
-                "hero-title": 'ปลดล็อกศักยภาพธุรกิจคุณด้วย<br><span>NFlowdigital</span>',
-                "hero-desc": "เปลี่ยนงานหลังบ้านให้เป็นระบบอัจฉริยะ<br>พร้อมสร้างแบรนด์ที่โดดเด่น",
+                "badge-1": "ทำงานรวดเร็วขึ้น 10x", "badge-2": "ปลอดภัยระดับองค์กร",
+                "hero-title": 'ปลดล็อกศักยภาพธุรกิจด้วย<br><span>NFlow Digital</span>',
+                "hero-desc": "เราช่วยเปลี่ยนงานเอกสารที่ซับซ้อนหลังบ้าน ให้เป็นระบบอัตโนมัติอัจฉริยะ พร้อมออกแบบตัวตนดิจิทัลให้แบรนด์ของคุณเติบโตอย่างยั่งยืน",
+                "btn-talk": "ปรึกษาผู้เชี่ยวชาญฟรี",
                 "lbl-intel": "บริการและศักยภาพของเรา",
-                "c1-t": "ระบบอัตโนมัติ<br>AppSheet", "c1-d": "เปลี่ยนงานเอกสารมือให้เป็นระบบอัตโนมัติรวดเร็ว",
-                "c2-t": "สร้างแบรนด์ดิจิทัล<br>& เว็บไซต์", "c2-d": "ออกแบบเว็บไซต์และภาพลักษณ์องค์กรให้ทันสมัย",
-                "c3-t": "ให้คำปรึกษา<br>โครงสร้างระบบ", "c3-d": "วางแผนและปรับปรุงกระบวนการทำงานหลังบ้าน",
-                "perm-text": "ระบบกำหนดสิทธิ์การเข้าถึงข้อมูลรัดกุม ปลอดภัยสูงสุด",
-                "lbl-demo": "ตัวอย่างระบบทำงานจริง",
-                "acc-title": "พร้อมยกระดับธุรกิจของคุณแล้วหรือยัง?",
-                "btn-talk": "พูดคุยกับผู้เชี่ยวชาญ"
+                "c1-t": "ระบบอัตโนมัติ AppSheet", "c1-d": "เปลี่ยนกระดาษและสเปรดชีตที่ยุ่งยาก ให้เป็นแอปพลิเคชันที่ใช้งานง่าย ลดข้อผิดพลาดและทำงานได้ไวขึ้น",
+                "c2-t": "บริการสร้างแบรนด์ & เว็บ", "c2-d": "ออกแบบหน้าตาเว็บไซต์และสร้างภาพลักษณ์องค์กรให้ทันสมัย น่าเชื่อถือ เพื่อดึงดูดลูกค้าในยุคดิจิทัล",
+                "c3-t": "ให้คำปรึกษาระบบงาน", "c3-d": "ช่วยวิเคราะห์และวางโครงสร้างการทำงานหลังบ้าน เพื่อปรับปรุงประสิทธิภาพให้องค์กรเติบโตอย่างเป็นระบบ"
             },
             en: {
-                "nav-home": "HOME", "nav-solutions": "SOLUTIONS", "nav-apps": "APPLICATIONS", "nav-stories": "SUCCESS STORIES", "nav-contact": "CONTACT",
+                "nav-home": "HOME", "nav-solutions": "SOLUTIONS", "nav-apps": "APPS", "nav-stories": "WORK", "nav-contact": "CONTACT",
                 "btn-build": "LET'S BUILD",
-                "hero-title": 'Unlock Your Business Potential with<br><span>NFlowdigital</span>',
-                "hero-desc": "Transform backend operations into intelligent automation<br>while building a standout brand.",
-                "lbl-intel": "OUR INTELLIGENCE",
-                "c1-t": "AppSheet<br>Automation", "c1-d": "Automate manual paperwork into fast, error-free workflows.",
-                "c2-t": "Digital Branding<br>& Web", "c2-d": "Modern web design and brand identity crafted for growth.",
-                "c3-t": "Workflow<br>Consulting", "c3-d": "Strategic consulting to optimize business operations.",
-                "perm-text": "Granular permissions illustrate granular permissions and security",
-                "lbl-demo": "LIVE DEMO",
-                "acc-title": "READY TO ACCELERATE?",
-                "btn-talk": "TALK TO AN EXPERT"
+                "badge-1": "10x Faster Workflows", "badge-2": "Enterprise Security",
+                "hero-title": 'Unlock Business Potential with<br><span>NFlow Digital</span>',
+                "hero-desc": "We transform complex backend paperwork into intelligent automated systems, while designing a digital identity for sustainable brand growth.",
+                "btn-talk": "TALK TO AN EXPERT",
+                "lbl-intel": "OUR CAPABILITIES",
+                "c1-t": "AppSheet Automation", "c1-d": "Turn messy spreadsheets into easy-to-use apps, reducing human error and speeding up operations.",
+                "c2-t": "Digital Branding & Web", "c2-d": "Modernize your website and corporate identity to build trust and attract clients in the digital era.",
+                "c3-t": "Workflow Consulting", "c3-d": "Analyze and restructure your backend processes to improve efficiency for systemic growth."
             },
             ja: {
                 "nav-home": "ホーム", "nav-solutions": "ソリューション", "nav-apps": "アプリ", "nav-stories": "実績", "nav-contact": "お問い合わせ",
                 "btn-build": "システム構築",
-                "hero-title": 'ビジネスの可能性を解き放つ<br><span>NFlowdigital</span>',
-                "hero-desc": "バックオフィス業務を自動化し<br>際立つブランドを構築します。",
-                "lbl-intel": "サービス一覧",
-                "c1-t": "AppSheet<br>自動化", "c1-d": "手作業の書類業務を迅速な自動化システムへ。",
-                "c2-t": "ブランディング<br>& Web", "c2-d": "成長のための洗練されたWebデザイン構築。",
-                "c3-t": "コンサル<br>ティング", "c3-d": "業務効率化のための具体的なバックオフィス設計。",
-                "perm-text": "高度なアクセス権限管理による厳格なデータセキュリティ",
-                "lbl-demo": "ライブデモ",
-                "acc-title": "成長を加速させますか？",
-                "btn-talk": "専門家に相談する"
+                "badge-1": "業務スピード10倍", "badge-2": "エンタープライズ級のセキュリティ",
+                "hero-title": 'ビジネスの可能性を解き放つ<br><span>NFlow Digital</span>',
+                "hero-desc": "複雑なバックオフィス業務をスマートな自動化システムへ変換し、持続可能なブランド成長のためのデジタルアイデンティティを設計します。",
+                "btn-talk": "専門家に無料相談",
+                "lbl-intel": "当社の強み",
+                "c1-t": "AppSheet 業務自動化", "c1-d": "煩雑なスプレッドシートを使いやすいアプリに変換し、ヒューマンエラーを減らして業務を加速させます。",
+                "c2-t": "Web制作・ブランディング", "c2-d": "デジタル時代に顧客を惹きつける、モダンで信頼性の高いWebサイトと企業イメージを構築します。",
+                "c3-t": "業務フロー改善コンサル", "c3-d": "組織の体系的な成長のため、バックオフィス業務を分析・再構築し、効率化を図ります。"
             }
         };
 
         function setLanguage(lang, e) {
             document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
             if(e) e.target.classList.add('active');
-
             const data = translations[lang];
             for (let id in data) {
                 const element = document.getElementById(id);
                 if (element) {
-                    element.innerHTML = data[id];
+                    if (id === 'hero-title') { element.innerHTML = data[id]; } 
+                    else { element.innerText = data[id]; }
                 }
             }
         }
